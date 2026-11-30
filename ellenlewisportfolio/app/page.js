@@ -100,23 +100,23 @@ const volunteering = [
 
 const work = [
   {
-    title: "NSTU Member Registry",
-    context: "ImmediaC client project",
-    year: "2026",
-    description:
-      "The Nova Scotia Teachers Union's member registry, holding 40,000+ member records. It includes staff and member portals with permissions limited to each user's local, site or regional council, case management, bulk email and SMS, and PDF document generation. Members use one login across three platforms through the union's website accounts, with required 2FA. I led the rebuild in .NET 9 and Azure, migrating the records from the old system and keeping the API the conference and website apps rely on working through the switch.",
-    tech: [".NET", "C#", "SQL", "Azure", "Tailwind"],
-    visual: { screenshot: "/images/work/nstu-registry.webp" },
-    caseStudy: "https://immediac.com/our-work/nstu",
-  },
-  {
     title: "NSTU Conference Platform",
     context: "ImmediaC client project",
     year: "2026",
     description:
-      "The Nova Scotia Teachers Union's conference registration and management platform. In the member portal, teachers register for a conference, rank their workshop choices and pay through Stripe. If they change their registration after paying, the platform works out the price difference and charges or refunds it automatically. In the admin portal, staff set up each conference with fees, workshops, custom questions and capacity limits, or use an AI feature to build it from a template submitted by volunteers. Each conference syncs to the NSTU public website. I led the rebuild of their legacy system into the platform they use today.",
+      "The Nova Scotia Teachers Union's conference registration and management platform. In the member portal, teachers register for a conference, rank their workshop choices and pay through Stripe. It's built to handle bursts of up to 10,000 teachers on registration day, when everyone signs in at once to get the conference they want. In the admin portal, staff set up each conference with fees, workshops, custom questions and capacity limits, or use an AI feature to build it from a template submitted by volunteers. Each conference syncs to the NSTU public website. I led the rebuild of their legacy system into the platform they use today.",
     tech: [".NET", "C#", "Stripe", "OpenAI"],
     visual: { screenshot: "/images/work/nstu-conference.webp" },
+    caseStudy: "https://immediac.com/our-work/nstu",
+  },
+  {
+    title: "NSTU Member Registry",
+    context: "ImmediaC client project",
+    year: "2026",
+    description:
+      "The Nova Scotia Teachers Union's member registry, which holds over 20,000 member records. Staff and members each have their own portal, and access is controlled by role as well as by region and school, with different permissions allowed at each level. It also includes member and case management, bulk email and SMS, and PDF document generation. Users have one login across three platforms using their account on the union's public website, with required 2FA. I led the rebuild of their legacy system into a .NET 9 app on Azure, migrating the records from the old database and keeping the API structure the same so the conference platform kept working with it after the switch.",
+    tech: [".NET", "C#", "SQL", "Azure", "Tailwind"],
+    visual: { screenshot: "/images/work/nstu-registry.webp" },
     caseStudy: "https://immediac.com/our-work/nstu",
   },
   {
@@ -124,7 +124,7 @@ const work = [
     context: "ImmediaC client project",
     year: "2026",
     description:
-      "A data management and visualization platform for an energy arbitrage client, replacing their legacy Access database. Staff track daily pricing and transaction data in one place, and an MCP server lets them pull up and upload that data from within the AI tools they already use. At the client's request, data uploaded through AI is held for review before it's saved. I led development and migrated all of their existing data from the old database.",
+      "A data management and visualization platform for an energy arbitrage client, replacing their legacy Access database. Staff track daily pricing and transaction data in one place, with a dashboard of dynamic reports, pricing calculations and invoice generation. The app requires 2FA and keeps an audit log of all activity. An MCP server lets staff query and upload data from within the AI tools they already use, and at the client's request, anything uploaded through AI is held for review before it's saved. I led development and client communication, and migrated all of their existing data from the old database.",
     tech: [".NET", "C#", "MCP Servers", "AI"],
     visual: { energyDashboard: true },
     caseStudy: "https://immediac.com/our-work/energy-atlantica",
@@ -134,7 +134,7 @@ const work = [
     context: "Cougar Helicopters",
     year: "2025",
     description:
-      "A .NET Web API that connects Cougar Helicopters' VMO flight management system (their scheduling and dispatch software) to their internal systems. It syncs flight data in real time to the legacy display and monitoring screens used around the base, so everyone sees the same flight information.",
+      "A .NET Web API that connects Cougar Helicopters' VMO flight management system (their scheduling and dispatch software) to their internal systems. It syncs flight data in real time to the legacy display and monitoring screens used around the base, so everyone sees the same flight information. I was the main developer, working directly with Cougar's flight dispatch and IT teams.",
     tech: [".NET", "C#", "SQL", "REST APIs"],
     visual: { flightMap: true },
   },
@@ -143,7 +143,7 @@ const work = [
     context: "Cougar Helicopters",
     year: "2024 – 2025",
     description:
-      "Built a custom training platform to replace the client's old systems for tracking pilot and engineer certifications, with access based on each user's role. The client later expanded it to cover all company training and related records.",
+      "A custom training platform that replaced Cougar Helicopters' old systems for tracking, managing and auditing pilot certifications. Pilots' positive feedback on the platform led Cougar to expand it to cover engineering training records as well.",
     tech: [".NET", "C#", "Next.js", "React", "SQL", "OpenIddict"],
     visual: { trainingDashboard: true },
   },
