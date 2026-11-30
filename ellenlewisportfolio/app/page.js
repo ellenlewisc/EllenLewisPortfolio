@@ -104,8 +104,8 @@ const work = [
     context: "ImmediaC client project",
     year: "2026",
     description:
-      "The Nova Scotia Teachers Union's conference registration and management platform. In the member portal, teachers register for a conference, rank their workshop choices and pay through Stripe. It's built to handle bursts of up to 10,000 teachers on registration day, when everyone signs in at once to get the conference they want. In the admin portal, staff set up each conference with fees, workshops, custom questions and capacity limits, or use an AI feature to build it from a template submitted by volunteers. Each conference syncs to the NSTU public website. I led the rebuild of their legacy system into the platform they use today.",
-    tech: [".NET", "C#", "Stripe", "OpenAI"],
+      "The Nova Scotia Teachers Union's conference registration and management platform. In the member portal, teachers register for a conference, rank their workshop choices and pay through Stripe. It's built to handle bursts of up to 10,000 teachers on registration day, when everyone signs in at once to get the conference they want. In the admin portal, staff set up each conference with fees, workshops, custom questions and capacity limits, or build one by importing a template submitted by volunteers. Each conference syncs to the NSTU public website. I led the rebuild of their legacy system into the platform they use today.",
+    tech: [".NET", "C#", "Stripe"],
     visual: { screenshot: "/images/work/nstu-conference.webp" },
     caseStudy: "https://immediac.com/our-work/nstu",
   },
