@@ -2,7 +2,7 @@ import { Box, Button, Container, Grid, IconButton, Stack, Typography } from "@mu
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import Link from "next/link";
 import { socialLinks } from "./components/socialLinks";
-import { Monitor, Scene } from "./components/deviceMockup";
+import { Monitor, Phone, Scene } from "./components/deviceMockup";
 import FlightTrackingScreen from "./components/flightTrackingScreen";
 import EnergyDashboardScreen from "./components/energyDashboardScreen";
 import TrainingDashboardScreen from "./components/trainingDashboardScreen";
@@ -381,13 +381,37 @@ function HeroRole({ size }) {
   );
 }
 
-function HeroName() {
+function HeroName({ fontSize }) {
   return (
-    <Typography variant="h1" sx={{ fontSize: { xs: "12cqw", md: "11cqw" }, lineHeight: 0.86, letterSpacing: "-0.055em" }}>
+    <Typography variant="h1" sx={{ fontSize, lineHeight: 0.86, letterSpacing: "-0.055em" }}>
       Ellen
       <br />
       Lewis
     </Typography>
+  );
+}
+
+const screenBackground = "radial-gradient(50% 80% at 85% 55%, rgba(243,226,226,0.95), transparent 70%), linear-gradient(180deg, #ffffff 0%, #faf5f3 100%)";
+
+function ProfilePhoto({ width, radius, border }) {
+  return (
+    <Box
+      sx={{
+        width,
+        aspectRatio: "4 / 5",
+        borderRadius: radius,
+        overflow: "hidden",
+        border: `${border} solid #ffffff`,
+        boxShadow: "0 0 0 1px #ece3e0, 0 2cqw 4cqw rgba(42,29,27,0.18)",
+      }}
+    >
+      <Box
+        component="img"
+        src="/images/ellen-lewis.jpg"
+        alt="Ellen Lewis"
+        sx={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 20%", transform: "scale(1.1)", transformOrigin: "50% 25%" }}
+      />
+    </Box>
   );
 }
 
@@ -397,7 +421,7 @@ function HeroIntro({ size }) {
   return (
     <>
       <Typography color="text.secondary" sx={{ fontSize: s.body, lineHeight: 1.65, maxWidth: size === "page" ? 460 : "none" }}>
-        Software developer at{" "}
+        Delivering custom client solutions at{" "}
         <Box
           component="a"
           href="https://immediac.com"
@@ -414,7 +438,7 @@ function HeroIntro({ size }) {
         >
           ImmediaC
         </Box>{" "}
-        in Halifax, delivering client solutions for over 5 years.
+        for over 5 years.
       </Typography>
 
       <Stack direction="row" flexWrap="wrap" useFlexGap alignItems="center" sx={{ mt: s.top, gap: s.gap }}>
@@ -458,7 +482,7 @@ export default function Home() {
             desk="linear-gradient(180deg, #3d2b27 0%, #2a1d1b 100%)"
             sx={{ pt: { xs: "9%", md: "5.5%" }, pb: { xs: "5%", md: "3.5%" } }}
           >
-            <Monitor width={{ xs: "92%", md: "80%" }}>
+            <Monitor width="80%" sx={{ display: { xs: "none", md: "block" } }}>
               <Box
                 sx={{
                   position: "absolute",
@@ -468,44 +492,34 @@ export default function Home() {
                   alignItems: "center",
                   columnGap: "4cqw",
                   p: "5.5cqw 6.5cqw 5cqw 5.5cqw",
-                  background: "radial-gradient(50% 80% at 85% 55%, rgba(243,226,226,0.95), transparent 70%), linear-gradient(180deg, #ffffff 0%, #faf5f3 100%)",
+                  background: screenBackground,
                 }}
               >
-                <Box
-                  sx={{
-                    height: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: { xs: "center", md: "space-between" },
-                  }}
-                >
-                  <Box sx={{ display: { xs: "none", md: "block" } }}>
-                    <HeroRole size="screen" />
-                  </Box>
-                  <HeroName />
-                  <Box sx={{ display: { xs: "none", md: "block" } }}>
-                    <HeroIntro size="screen" />
-                  </Box>
+                <Box sx={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                  <HeroRole size="screen" />
+                  <HeroName fontSize="11cqw" />
+                  <HeroIntro size="screen" />
                 </Box>
-                <Box
-                  sx={{
-                    width: "29cqw",
-                    aspectRatio: "4 / 5",
-                    borderRadius: "1.4cqw",
-                    overflow: "hidden",
-                    border: "0.55cqw solid #ffffff",
-                    boxShadow: "0 0 0 1px #ece3e0, 0 2cqw 4cqw rgba(42,29,27,0.18)",
-                  }}
-                >
-                  <Box
-                    component="img"
-                    src="/images/ellen-lewis.jpg"
-                    alt="Ellen Lewis"
-                    sx={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 20%", transform: "scale(1.1)", transformOrigin: "50% 25%" }}
-                  />
-                </Box>
+                <ProfilePhoto width="29cqw" radius="1.4cqw" border="0.55cqw" />
               </Box>
             </Monitor>
+            <Phone sx={{ display: { xs: "block", md: "none" } }}>
+              <Box
+                sx={{
+                  position: "absolute",
+                  inset: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  gap: "7cqw",
+                  p: "14cqw 8cqw 10cqw",
+                  background: screenBackground,
+                }}
+              >
+                <ProfilePhoto width="100%" radius="5cqw" border="1.6cqw" />
+                <HeroName fontSize="19cqw" />
+              </Box>
+            </Phone>
           </Scene>
 
           <Box sx={{ display: { xs: "block", md: "none" }, mt: 4 }}>

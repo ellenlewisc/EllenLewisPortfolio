@@ -104,6 +104,80 @@ export function Monitor({ children, width = "76%", screenRatio = "16 / 10", sx }
   );
 }
 
+const phoneButton = {
+  position: "absolute",
+  width: "1.4%",
+  borderRadius: "2px",
+  background: "linear-gradient(90deg, #8c8d92 0%, #d9dadf 50%, #8c8d92 100%)",
+};
+
+export function Phone({ children, width = "62%", screenRatio = "9 / 18.5", sx }) {
+  return (
+    <Box
+      className="device"
+      sx={{ width, mx: "auto", position: "relative", zIndex: 1, transition: "transform 450ms cubic-bezier(.2,.7,.2,1)", ...sx }}
+    >
+      <Box aria-hidden="true" sx={{ ...phoneButton, left: "-1%", top: "19%", height: "6%" }} />
+      <Box aria-hidden="true" sx={{ ...phoneButton, left: "-1%", top: "28%", height: "10%" }} />
+      <Box aria-hidden="true" sx={{ ...phoneButton, right: "-1%", top: "24%", height: "13%" }} />
+      <Box
+        sx={{
+          position: "relative",
+          p: "1.8%",
+          borderRadius: "15% / 7.5%",
+          background: "linear-gradient(180deg, #f2f2f4 0%, #c9cace 45%, #a9aaaf 100%)",
+          boxShadow:
+            "inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(0,0,0,0.25), 0 2px 3px rgba(0,0,0,0.25), 0 28px 40px -18px rgba(15,8,6,0.55), 0 50px 60px -36px rgba(15,8,6,0.6)",
+        }}
+      >
+        <Box
+          sx={{
+            p: "3%",
+            borderRadius: "13.5% / 6.7%",
+            background: "linear-gradient(180deg, #161618 0%, #0a0a0b 100%)",
+            boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.05), inset 0 1px 1px rgba(255,255,255,0.08)",
+          }}
+        >
+          <Box
+            sx={{
+              position: "relative",
+              aspectRatio: screenRatio,
+              overflow: "hidden",
+              borderRadius: "11% / 5.4%",
+              bgcolor: "#ffffff",
+              containerType: "inline-size",
+            }}
+          >
+            {children}
+            <Box
+              aria-hidden="true"
+              sx={{
+                position: "absolute",
+                top: "2.4cqw",
+                left: "50%",
+                transform: "translateX(-50%)",
+                width: "30cqw",
+                height: "8.5cqw",
+                borderRadius: "999px",
+                bgcolor: "#0a0a0b",
+              }}
+            />
+            <Box
+              aria-hidden="true"
+              sx={{
+                position: "absolute",
+                inset: 0,
+                pointerEvents: "none",
+                background: "linear-gradient(118deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.05) 32%, rgba(255,255,255,0) 32.5%)",
+              }}
+            />
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+  );
+}
+
 const sceneLight = {
   light: { beam: 0.22, glow: 0.75, rim: 0.65 },
   dark: { beam: 0.06, glow: 0.16, rim: 0.12 },
@@ -154,8 +228,8 @@ export function Scene({ wall, desk, tone = "light", sunlight = false, sx, childr
           borderTop: `1px solid rgba(255,255,255,${rim})`,
           zIndex: 0,
         },
-        "&:hover .monitor": { transform: "translateY(-6px)" },
-        "@media (prefers-reduced-motion: reduce)": { "&:hover .monitor": { transform: "none" } },
+        "&:hover .monitor, &:hover .device": { transform: "translateY(-6px)" },
+        "@media (prefers-reduced-motion: reduce)": { "&:hover .monitor, &:hover .device": { transform: "none" } },
         ...sx,
       }}
     >
