@@ -1,11 +1,22 @@
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Providers from "./components/providers";
 import Navigation from "./components/navigation";
 
-const sans = Inter({
+// Self-hosted from Fontshare (ITF Free Font License, free for commercial use)
+const sans = localFont({
   variable: "--font-sans",
-  subsets: ["latin"],
+  display: "swap",
+  src: [
+    { path: "./fonts/Switzer-Variable.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/Switzer-VariableItalic.woff2", weight: "100 900", style: "italic" },
+  ],
+});
+
+const display = localFont({
+  variable: "--font-display",
+  display: "swap",
+  src: [{ path: "./fonts/CabinetGrotesk-Variable.woff2", weight: "100 900", style: "normal" }],
 });
 
 export const metadata = {
@@ -18,7 +29,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={sans.variable}>
+      <body className={`${sans.variable} ${display.variable}`}>
         <Providers>
           <Navigation>{children}</Navigation>
         </Providers>

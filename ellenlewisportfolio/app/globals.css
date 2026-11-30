@@ -26,14 +26,24 @@ a {
   text-decoration: none;
 }
 
+::selection {
+  background: #a35d66;
+  color: #ffffff;
+}
+
 section[id] {
   scroll-margin-top: 80px;
+}
+
+/* One easing curve for the whole site */
+:root {
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .fadeUp {
   opacity: 0;
   transform: translateY(16px);
-  animation: fadeUp 0.7s ease-out forwards;
+  animation: fadeUp 0.8s var(--ease) forwards;
 }
 
 @keyframes fadeUp {

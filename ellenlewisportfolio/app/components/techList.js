@@ -1,19 +1,24 @@
-import { Chip, Stack } from "@mui/material";
+import { Typography } from "@mui/material";
 
-export default function TechList({ items }) {
+export default function TechList({ items, sx }) {
   if (!items.length) return null;
 
   return (
-    <Stack direction="row" flexWrap="wrap" useFlexGap spacing={1} sx={{ mt: 2 }}>
-      {items.map((item) => (
-        <Chip
-          key={item}
-          label={item}
-          size="small"
-          variant="outlined"
-          sx={{ bgcolor: "secondary.light", border: 0, color: "primary.main" }}
-        />
+    <Typography
+      component="p"
+      variant="body2"
+      sx={{ mt: 2, color: "text.secondary", fontWeight: 500, letterSpacing: "0.01em", ...sx }}
+    >
+      {items.map((item, index) => (
+        <span key={item}>
+          {index > 0 && (
+            <span aria-hidden="true" style={{ opacity: 0.45, margin: "0 0.55em" }}>
+              ·
+            </span>
+          )}
+          {item}
+        </span>
       ))}
-    </Stack>
+    </Typography>
   );
 }

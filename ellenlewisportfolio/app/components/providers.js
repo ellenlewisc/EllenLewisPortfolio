@@ -4,6 +4,7 @@ import { ThemeProvider, createTheme } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 
 const sansFont = "var(--font-sans), system-ui, -apple-system, 'Segoe UI', sans-serif";
+const displayFont = "var(--font-display), var(--font-sans), system-ui, sans-serif";
 
 const theme = createTheme({
   palette: {
@@ -15,11 +16,11 @@ const theme = createTheme({
     background: { default: "#ffffff", paper: "#ffffff" },
     bloom: { main: "#f8f2f0" },
   },
-  shape: { borderRadius: 10 },
+  shape: { borderRadius: 6 },
   typography: {
     fontFamily: sansFont,
-    h1: { fontWeight: 700, letterSpacing: "-0.035em", lineHeight: 1.05 },
-    h2: { fontWeight: 700, letterSpacing: "-0.025em", lineHeight: 1.15 },
+    h1: { fontFamily: displayFont, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 0.9 },
+    h2: { fontFamily: displayFont, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1 },
     h3: { fontWeight: 650, letterSpacing: "-0.015em" },
     h5: { fontWeight: 650, letterSpacing: "-0.015em" },
     h6: { fontWeight: 650, letterSpacing: "-0.01em" },
@@ -30,13 +31,13 @@ const theme = createTheme({
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: {
-        root: { borderRadius: 999, paddingInline: 22 },
+        root: { borderRadius: 6, paddingInline: 20, transition: "background-color 200ms var(--ease), color 200ms var(--ease)" },
         sizeLarge: { paddingBlock: 10, fontSize: "1rem" },
       },
     },
     MuiChip: {
       styleOverrides: {
-        root: { borderRadius: 999, fontWeight: 500 },
+        root: { borderRadius: 4, fontWeight: 500 },
       },
     },
     MuiOutlinedInput: {

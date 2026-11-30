@@ -17,8 +17,8 @@ import Link from "next/link";
 import { socialLinks } from "./socialLinks";
 
 const navLinks = [
-  { href: "/#experience", label: "Experience" },
   { href: "/#work", label: "Work" },
+  { href: "/#experience", label: "Experience" },
   { href: "/#skills", label: "Skills" },
 ];
 
@@ -59,9 +59,10 @@ export default function Navigation({ children }) {
               sx={{
                 color: "text.primary",
                 textDecoration: "none",
-                fontWeight: 600,
-                fontSize: { xs: "1.2rem", sm: "1.35rem" },
-                letterSpacing: "-0.01em",
+                fontFamily: "var(--font-display), sans-serif",
+                fontWeight: 800,
+                fontSize: { xs: "1.3rem", sm: "1.4rem" },
+                letterSpacing: "-0.03em",
               }}
             >
               Ellen Lewis

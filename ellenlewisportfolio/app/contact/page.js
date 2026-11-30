@@ -105,7 +105,7 @@ export default function Contact() {
               bgcolor: "bloom.main",
               border: 1,
               borderColor: "divider",
-              borderRadius: 3,
+              borderRadius: "4px",
               p: { xs: 3, md: 5 },
               display: "flex",
               flexDirection: "column",

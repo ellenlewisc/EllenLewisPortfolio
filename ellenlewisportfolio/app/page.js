@@ -1,8 +1,6 @@
 import { Box, Button, Container, Grid, IconButton, Stack, Typography } from "@mui/material";
-import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import Link from "next/link";
 import { socialLinks } from "./components/socialLinks";
-import { Monitor, Phone, Scene } from "./components/deviceMockup";
 import FlightTrackingScreen from "./components/flightTrackingScreen";
 import EnergyDashboardScreen from "./components/energyDashboardScreen";
 import TrainingDashboardScreen from "./components/trainingDashboardScreen";
@@ -167,37 +165,6 @@ const skills = [
   { group: "Documentation", items: ["Project plans", "Decision records", "Test plans"] },
 ];
 
-function SectionHeading({ title }) {
-  return (
-    <Box sx={{ mb: { xs: 4, md: 6 } }}>
-      <Typography variant="h2" sx={{ fontSize: { xs: "1.9rem", md: "2.4rem" } }}>
-        {title}
-      </Typography>
-    </Box>
-  );
-}
-
-function SkillGroups() {
-  return (
-    <Grid container spacing={{ xs: 4, md: 6 }}>
-      {skills.map((skill) => (
-        <Grid key={skill.group} size={{ xs: 12, sm: 6, md: 3 }}>
-          <Typography component="h3" sx={{ fontWeight: 700, fontSize: "1.15rem", pb: 1.5, mb: 1.5, borderBottom: 2, borderColor: "secondary.main" }}>
-            {skill.group}
-          </Typography>
-          <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0 }}>
-            {skill.items.map((item) => (
-              <Typography component="li" key={item} color="text.secondary" sx={{ py: 0.5 }}>
-                {item}
-              </Typography>
-            ))}
-          </Box>
-        </Grid>
-      ))}
-    </Grid>
-  );
-}
-
 const doodleStroke = { fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round" };
 
 function VolleyballDoodle() {
@@ -227,6 +194,242 @@ const volunteerDoodles = {
   "Volleyball Coach": VolleyballDoodle,
   "Wish Volunteer": WishStarDoodle,
 };
+
+const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+function isCurrent(job) {
+  return job.dates.includes("Present");
+}
+
+function startValue(dates) {
+  const [, month, year] = dates.match(/(?:([A-Za-z]+)\s+)?(\d{4})/);
+  return Number(year) * 12 + (month ? months.indexOf(month.slice(0, 3).toLowerCase()) : 0);
+}
+
+// ---------- shared look ----------
+
+const ink = "#2a1d1b";
+const display = "var(--font-display), sans-serif";
+
+function SectionHeading({ title }) {
+  return (
+    <Typography variant="h2" sx={{ mb: { xs: 5, md: 8 }, fontSize: { xs: "2.6rem", md: "4rem" } }}>
+      {title}
+    </Typography>
+  );
+}
+
+// ---------- hero ----------
+
+// Name split around the photo: "Ellen" top-left, "Lewis" bottom-right
+function Hero() {
+  // Sized so each word fits inside its own column, clear of the photo
+  const big = { xs: "5.4rem", sm: "8rem", md: "calc((100vw - 408px) / 4.8)", lg: "10.2rem" };
+  return (
+    <Box component="section" sx={{ bgcolor: "bloom.main" }}>
+      <Container maxWidth="lg" sx={{ pt: { xs: 4, md: 6 }, pb: { xs: 8, md: 10 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 280px 1fr" }, gridTemplateRows: { md: "auto 1fr auto" }, columnGap: { md: 5 }, rowGap: 3, alignItems: "start" }}>
+          <Typography variant="h1" sx={{ gridColumn: { md: 1 }, gridRow: { md: 1 }, justifySelf: { md: "end" }, ml: { xs: "-0.05em", md: 0 }, mr: { md: 2 }, fontSize: big, lineHeight: 0.86, zIndex: 1 }}>Ellen</Typography>
+          <Stack sx={{ gridColumn: { md: 3 }, gridRow: { md: 1 }, textAlign: { md: "right" }, pt: { md: 2 } }}>
+            <Typography sx={{ fontWeight: 600 }}>Full-stack software developer</Typography>
+            <Typography sx={{ color: "text.secondary" }}>Halifax, NS · Remote</Typography>
+          </Stack>
+          <Box component="img" src="/images/ellen-lewis.jpg" alt="Ellen Lewis" sx={{ gridColumn: { md: 2 }, gridRow: { md: "1 / 4" }, mt: { md: 9 }, display: "block", width: { xs: "100%", md: 280 }, aspectRatio: { xs: "3 / 2", md: "4 / 5" }, objectFit: "cover", objectPosition: "center 22%", borderRadius: "6px" }} />
+          <Typography variant="h1" sx={{ gridColumn: { md: 3 }, gridRow: { md: 2 }, alignSelf: "end", justifySelf: { md: "end" }, mr: { md: "-0.01em" }, color: "secondary.main", fontSize: big, lineHeight: 0.86, zIndex: 1, mt: { xs: -1, md: 0 } }}>Lewis</Typography>
+          <Box sx={{ gridColumn: { md: 1 }, gridRow: { md: 3 }, alignSelf: "end" }}>
+              <Typography sx={{ fontSize: { xs: "1.15rem", md: "1.3rem" }, lineHeight: 1.55, maxWidth: 440 }}>
+                Delivering custom client solutions at{" "}
+                <Box
+                  component="a"
+                  href="https://immediac.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  sx={{
+                    fontWeight: 600,
+                    textDecoration: "underline",
+                    textDecorationThickness: "1px",
+                    textUnderlineOffset: "0.2em",
+                    transition: "color 200ms var(--ease)",
+                    "&:hover": { color: "secondary.main" },
+                  }}
+                >
+                  ImmediaC
+                </Box>{" "}
+                for over 5 years.
+              </Typography>
+
+              <Stack direction="row" alignItems="center" useFlexGap sx={{ mt: 3.5, gap: 1 }}>
+                <Button component={Link} href="/contact" variant="contained" size="large">
+                  Get in touch
+                </Button>
+                {socialLinks.map(({ href, label, Icon }) => (
+                  <IconButton
+                    key={label}
+                    component="a"
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    sx={{ ml: 0.5, color: "text.primary", transition: "color 200ms var(--ease)", "&:hover": { bgcolor: "transparent", color: "secondary.main" } }}
+                  >
+                    <Icon />
+                  </IconButton>
+                ))}
+              </Stack>
+
+          </Box>
+        </Box>
+      </Container>
+    </Box>
+  );
+}
+
+// ---------- projects ----------
+
+function ProjectScreen({ project }) {
+  const { visual } = project;
+
+  if (visual.flightMap) return <FlightTrackingScreen />;
+  if (visual.energyDashboard) return <EnergyDashboardScreen />;
+  if (visual.trainingDashboard) return <TrainingDashboardScreen />;
+  if (visual.bidrPhones) return <BidrPhonesScreen />;
+
+  return (
+    <Box
+      component="img"
+      src={visual.screenshot}
+      alt={`${project.title} screenshot`}
+      loading="lazy"
+      sx={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "left top" }}
+    />
+  );
+}
+
+// The real screen sits flat and centred on a coloured plate, with even space on every side.
+// No 3D transforms, so screenshots stay sharp.
+const plates = [
+  "#f3e2e2",
+  "radial-gradient(80% 70% at 100% 0%, rgba(181,114,122,0.28), transparent 65%), linear-gradient(160deg, #4a332d 0%, #2a1d1b 100%)",
+];
+
+function ProjectVisual({ project, index }) {
+  if (!project.visual) return null;
+
+  const stage = (
+    <Box
+      sx={{
+        position: "relative",
+        aspectRatio: "16 / 11",
+        overflow: "hidden",
+        borderRadius: "4px",
+        background: plates[index % 2],
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        "& .screen": {
+          position: "relative",
+          width: "86%",
+          aspectRatio: "16 / 10",
+          overflow: "hidden",
+          borderRadius: "4px",
+          bgcolor: project.visual.flightMap ? "#0b1726" : "#ffffff",
+          boxShadow: "0 0 0 1px rgba(29,23,21,0.08), 0 24px 48px -28px rgba(29,23,21,0.35)",
+          transition: "transform 500ms var(--ease)",
+        },
+        // Only clickable projects respond to hover; the rest stay still
+        ...(project.caseStudy && {
+          cursor: "pointer",
+          "&:hover .screen": { transform: "translateY(-6px)" },
+        }),
+        "@media (prefers-reduced-motion: reduce)": { "& .screen": { transition: "none" } },
+      }}
+    >
+      <Box className="screen">
+        <ProjectScreen project={project} />
+      </Box>
+    </Box>
+  );
+
+  if (!project.caseStudy) return stage;
+
+  return (
+    <Box
+      component="a"
+      href={project.caseStudy}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`View ${project.title} on immediac.com`}
+      sx={{ display: "block", borderRadius: "8px", "&:focus-visible": { outline: "3px solid #a35d66", outlineOffset: 4 } }}
+    >
+      {stage}
+    </Box>
+  );
+}
+
+function ProjectRow({ project, index }) {
+  const flip = index % 2 === 1;
+
+  return (
+    <Box
+      component="article"
+      sx={{
+        display: "grid",
+        gridTemplateColumns: { xs: "1fr", md: flip ? "5fr 7fr" : "7fr 5fr" },
+        columnGap: { md: 7 },
+        rowGap: 3,
+        alignItems: "center",
+      }}
+    >
+      <Box sx={{ order: { md: flip ? 2 : 1 } }}>
+        <ProjectVisual project={project} index={index} />
+      </Box>
+
+      <Box sx={{ order: { md: flip ? 1 : 2 } }}>
+        <Stack direction="row" justifyContent="space-between" spacing={2} sx={{ mb: 1.5, pb: 1.5, borderBottom: 1, borderColor: "divider" }}>
+          <Typography variant="body2" color="secondary" sx={{ fontWeight: 600 }}>
+            {project.context}
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
+            {project.year}
+          </Typography>
+        </Stack>
+        <Typography component="h3" sx={{ fontFamily: display, fontWeight: 700, fontSize: { xs: "1.9rem", md: "2.3rem" }, lineHeight: 1.05, letterSpacing: "-0.03em" }}>
+          {project.title}
+        </Typography>
+        <Typography color="text.secondary" sx={{ lineHeight: 1.7, mt: 2, fontSize: "0.975rem" }}>
+          {project.description}
+        </Typography>
+        <TechList items={project.tech} />
+        {project.caseStudy && (
+          <Box
+            component="a"
+            href={project.caseStudy}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${project.title} on immediac.com`}
+            sx={{
+              display: "inline-block",
+              mt: 2.5,
+              color: "text.primary",
+              fontWeight: 600,
+              backgroundImage: "linear-gradient(currentColor, currentColor)",
+              backgroundSize: "100% 1px",
+              backgroundPosition: "0 100%",
+              backgroundRepeat: "no-repeat",
+              pb: "2px",
+              transition: "color 250ms var(--ease), background-size 350ms var(--ease)",
+              "&:hover": { color: "secondary.main", backgroundSize: "0% 1px", backgroundPosition: "100% 100%" },
+            }}
+          >
+            More about this project on immediac.com <Box component="span" aria-hidden="true">↗</Box>
+          </Box>
+        )}
+      </Box>
+    </Box>
+  );
+}
+
+// ---------- volunteering & skills ----------
 
 function Volunteering() {
   return (
@@ -287,316 +490,65 @@ function Volunteering() {
   );
 }
 
-const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
-
-function isCurrent(job) {
-  return job.dates.includes("Present");
-}
-
-function startValue(dates) {
-  const [, month, year] = dates.match(/(?:([A-Za-z]+)\s+)?(\d{4})/);
-  return Number(year) * 12 + (month ? months.indexOf(month.slice(0, 3).toLowerCase()) : 0);
-}
-
-function ProjectVisual({ project }) {
-  const { visual } = project;
-  if (!visual) return null;
-
-  const media = (
-    <Box
-      sx={{
-        position: "relative",
-        aspectRatio: "16 / 10",
-        overflow: "hidden",
-        borderRadius: { xs: "14px", md: "18px" },
-        border: 1,
-        borderColor: "divider",
-        bgcolor: visual.flightMap ? "#0b1726" : "#ffffff",
-        boxShadow: "0 24px 40px -30px rgba(42,29,27,0.45)",
-        ...(project.caseStudy && {
-          "& .media": { transition: "transform 600ms cubic-bezier(.2,.7,.2,1)", transformOrigin: "left top" },
-          "&:hover .media": { transform: "scale(1.03)" },
-          "@media (prefers-reduced-motion: reduce)": { "& .media": { transition: "none" } },
-        }),
-      }}
-    >
-      <Box className="media" sx={{ height: "100%" }}>
-        {visual.flightMap ? (
-          <FlightTrackingScreen />
-        ) : visual.energyDashboard ? (
-          <EnergyDashboardScreen />
-        ) : visual.trainingDashboard ? (
-          <TrainingDashboardScreen />
-        ) : visual.bidrPhones ? (
-          <BidrPhonesScreen />
-        ) : (
-          <Box
-            component="img"
-            src={visual.screenshot}
-            alt={`${project.title} screenshot`}
-            loading="lazy"
-            sx={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "left top" }}
-          />
-        )}
-      </Box>
-    </Box>
-  );
-
+function SkillGroups() {
   return (
-    <Box>
-      {project.caseStudy ? (
-        <Box
-          component="a"
-          href={project.caseStudy}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`View ${project.title} on immediac.com`}
-          sx={{ display: "block", borderRadius: { xs: "16px", md: "20px" }, "&:focus-visible": { outline: "3px solid #a35d66", outlineOffset: 4 } }}
-        >
-          {media}
-        </Box>
-      ) : (
-        media
-      )}
-    </Box>
+    <Grid container spacing={{ xs: 5, md: 6 }}>
+      {skills.map((skill) => (
+        <Grid key={skill.group} size={{ xs: 12, sm: 6, md: 3 }}>
+          <Box>
+            <Typography component="h3" sx={{ fontWeight: 700, fontSize: "1.15rem", pb: 1.5, mb: 1.5, borderBottom: 2, borderColor: "secondary.main" }}>
+              {skill.group}
+            </Typography>
+            <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0 }}>
+              {skill.items.map((item) => (
+                <Typography component="li" key={item} color="text.secondary" sx={{ py: 0.5 }}>
+                  {item}
+                </Typography>
+              ))}
+            </Box>
+          </Box>
+        </Grid>
+      ))}
+    </Grid>
   );
 }
 
-const screenSizes = {
-  screen: { role: "1.9cqw", place: "1.6cqw", body: "1.8cqw", button: "1.7cqw", buttonPad: "0.9cqw 2.2cqw", icon: "4.6cqw", iconGlyph: "2.4cqw", gap: "1cqw", top: "2.2cqw" },
-  page: { role: "1.1rem", place: "0.875rem", body: "1.05rem", button: "1rem", buttonPad: "10px 22px", icon: "46px", iconGlyph: "24px", gap: "12px", top: "28px" },
-};
-
-function HeroRole({ size }) {
-  const s = screenSizes[size];
-
-  return (
-    <>
-      <Typography sx={{ fontWeight: 600, fontSize: s.role, lineHeight: 1.3 }}>Full-stack software developer</Typography>
-      <Stack direction="row" alignItems="center" sx={{ color: "text.secondary", gap: "0.3em", fontSize: s.place, mt: "0.35em" }}>
-        <LocationOnOutlinedIcon sx={{ fontSize: "1.1em" }} />
-        <Typography sx={{ fontSize: "inherit" }}>Halifax, NS · Remote</Typography>
-      </Stack>
-    </>
-  );
-}
-
-function HeroName({ fontSize }) {
-  return (
-    <Typography variant="h1" sx={{ fontSize, lineHeight: 0.86, letterSpacing: "-0.055em" }}>
-      Ellen
-      <br />
-      Lewis
-    </Typography>
-  );
-}
-
-const screenBackground = "radial-gradient(50% 80% at 85% 55%, rgba(243,226,226,0.95), transparent 70%), linear-gradient(180deg, #ffffff 0%, #faf5f3 100%)";
-
-function ProfilePhoto({ width, radius, border }) {
-  return (
-    <Box
-      sx={{
-        width,
-        aspectRatio: "4 / 5",
-        borderRadius: radius,
-        overflow: "hidden",
-        border: `${border} solid #ffffff`,
-        boxShadow: "0 0 0 1px #ece3e0, 0 2cqw 4cqw rgba(42,29,27,0.18)",
-      }}
-    >
-      <Box
-        component="img"
-        src="/images/ellen-lewis.jpg"
-        alt="Ellen Lewis"
-        sx={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 20%", transform: "scale(1.1)", transformOrigin: "50% 25%" }}
-      />
-    </Box>
-  );
-}
-
-function HeroIntro({ size }) {
-  const s = screenSizes[size];
-
-  return (
-    <>
-      <Typography color="text.secondary" sx={{ fontSize: s.body, lineHeight: 1.65, maxWidth: size === "page" ? 460 : "none" }}>
-        Delivering custom client solutions at{" "}
-        <Box
-          component="a"
-          href="https://immediac.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          sx={{
-            color: "text.primary",
-            fontWeight: 600,
-            textDecoration: "underline",
-            textDecorationColor: "rgba(163,93,102,0.4)",
-            textUnderlineOffset: "0.25em",
-            "&:hover": { color: "secondary.main" },
-          }}
-        >
-          ImmediaC
-        </Box>{" "}
-        for over 5 years.
-      </Typography>
-
-      <Stack direction="row" flexWrap="wrap" useFlexGap alignItems="center" sx={{ mt: s.top, gap: s.gap }}>
-        <Button component={Link} href="/contact" variant="contained" sx={{ fontSize: s.button, p: s.buttonPad, minWidth: 0 }}>
-          Get in touch
-        </Button>
-        {socialLinks.map(({ href, label, Icon }) => (
-          <IconButton
-            key={label}
-            component="a"
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={label}
-            sx={{
-              width: s.icon,
-              height: s.icon,
-              p: 0,
-              fontSize: s.iconGlyph,
-              color: "primary.main",
-              "&:hover": { bgcolor: "transparent", color: "secondary.main" },
-            }}
-          >
-            <Icon sx={{ fontSize: "inherit" }} />
-          </IconButton>
-        ))}
-      </Stack>
-    </>
-  );
-}
+// ---------- page ----------
 
 export default function Home() {
   return (
     <>
-      <Box component="section" sx={{ bgcolor: "bloom.main", borderBottom: 1, borderColor: "divider" }}>
-        <Container maxWidth="lg" sx={{ pt: { xs: 3, md: 5 }, pb: { xs: 7, md: 10 } }}>
-          <Scene
-            wall="radial-gradient(80% 70% at 100% 0%, rgba(181,114,122,0.28), transparent 65%), linear-gradient(160deg, #4a332d 0%, #2a1d1b 100%)"
-            tone="dark"
-            sunlight
-            desk="linear-gradient(180deg, #3d2b27 0%, #2a1d1b 100%)"
-            sx={{ pt: { xs: "9%", md: "5.5%" }, pb: { xs: "5%", md: "3.5%" } }}
-          >
-            <Monitor width="80%" sx={{ display: { xs: "none", md: "block" } }}>
-              <Box
-                sx={{
-                  position: "absolute",
-                  inset: 0,
-                  display: "grid",
-                  gridTemplateColumns: "1fr auto",
-                  alignItems: "center",
-                  columnGap: "4cqw",
-                  p: "5.5cqw 6.5cqw 5cqw 5.5cqw",
-                  background: screenBackground,
-                }}
-              >
-                <Box sx={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-                  <HeroRole size="screen" />
-                  <HeroName fontSize="11cqw" />
-                  <HeroIntro size="screen" />
-                </Box>
-                <ProfilePhoto width="29cqw" radius="1.4cqw" border="0.55cqw" />
-              </Box>
-            </Monitor>
-            <Phone sx={{ display: { xs: "block", md: "none" } }}>
-              <Box
-                sx={{
-                  position: "absolute",
-                  inset: 0,
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  gap: "7cqw",
-                  p: "14cqw 8cqw 10cqw",
-                  background: screenBackground,
-                }}
-              >
-                <ProfilePhoto width="100%" radius="5cqw" border="1.6cqw" />
-                <HeroName fontSize="19cqw" />
-              </Box>
-            </Phone>
-          </Scene>
+      <Hero />
 
-          <Box sx={{ display: { xs: "block", md: "none" }, mt: 4 }}>
-            <HeroRole size="page" />
-            <Box sx={{ mt: 2.5 }}>
-              <HeroIntro size="page" />
-            </Box>
-          </Box>
-        </Container>
-      </Box>
-
-      <Box component="section" id="experience">
-        <Container maxWidth="lg" sx={{ py: { xs: 8, md: 12 } }}>
-          <SectionHeading title="Experience" />
-
-          <ExperienceTimeline jobs={[...experience].sort((a, b) => isCurrent(a) - isCurrent(b) || startValue(a.dates) - startValue(b.dates))} />
-        </Container>
-      </Box>
-
-      <Box component="section" id="work" sx={{ borderTop: 1, borderBottom: 1, borderColor: "divider" }}>
-        <Container maxWidth="lg" sx={{ py: { xs: 8, md: 12 } }}>
+      <Box component="section" id="work" sx={{ borderTop: 1, borderColor: "divider" }}>
+        <Container maxWidth="lg" sx={{ py: { xs: 10, md: 16 } }}>
           <SectionHeading title="Recent projects" />
 
-          <Grid container columnSpacing={{ xs: 0, md: 5 }} rowSpacing={{ xs: 7, md: 9 }}>
-            {work.map((project) => (
-              <Grid key={project.title} size={{ xs: 12, md: 6 }}>
-                <ProjectVisual project={project} />
-                <Box sx={{ mt: project.visual ? 2.5 : 0 }}>
-                  <Stack direction="row" justifyContent="space-between" spacing={2} sx={{ mb: 0.75 }}>
-                    <Typography variant="body2" color="secondary" sx={{ fontWeight: 600 }}>
-                      {project.context}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: "nowrap" }}>
-                      {project.year}
-                    </Typography>
-                  </Stack>
-                  <Typography variant="h5" component="h3" sx={{ fontWeight: 600 }}>
-                    {project.title}
-                  </Typography>
-                  <Typography color="text.secondary" sx={{ lineHeight: 1.7, mt: 1.25 }}>
-                    {project.description}
-                  </Typography>
-                  <TechList items={project.tech} />
-                  {project.caseStudy && (
-                    <Box
-                      component="a"
-                      href={project.caseStudy}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${project.title} on immediac.com`}
-                      sx={{
-                        display: "inline-block",
-                        mt: 2,
-                        color: "secondary.main",
-                        fontWeight: 600,
-                        textDecoration: "underline",
-                        textUnderlineOffset: "4px",
-                        "&:hover": { color: "primary.main" },
-                      }}
-                    >
-                      More about this project on immediac.com <Box component="span" aria-hidden="true">↗</Box>
-                    </Box>
-                  )}
-                </Box>
-              </Grid>
+          <Stack spacing={{ xs: 10, md: 16 }}>
+            {work.map((project, index) => (
+              <ProjectRow key={project.title} project={project} index={index} />
             ))}
-          </Grid>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: { xs: 6, md: 8 }, maxWidth: 640 }}>
+          </Stack>
+
+          <Typography variant="body2" color="text.secondary" sx={{ mt: { xs: 8, md: 12 }, maxWidth: 640 }}>
             NSTU screenshots are from ImmediaC&apos;s published case study, using test data. Other project images are illustrative mockups.
           </Typography>
+        </Container>
+      </Box>
+
+      <Box component="section" id="experience" sx={{ borderTop: 1, borderColor: "divider" }}>
+        <Container maxWidth="lg" sx={{ py: { xs: 10, md: 16 } }}>
+          <SectionHeading title="Experience" />
+          <ExperienceTimeline
+            jobs={[...experience].sort((a, b) => isCurrent(a) - isCurrent(b) || startValue(a.dates) - startValue(b.dates))}
+          />
         </Container>
       </Box>
 
       <Volunteering />
 
       <Box component="section" id="skills" sx={{ borderTop: 1, borderColor: "divider" }}>
-        <Container maxWidth="lg" sx={{ py: { xs: 8, md: 12 } }}>
+        <Container maxWidth="lg" sx={{ py: { xs: 10, md: 16 } }}>
           <SectionHeading title="How I work" />
           <SkillGroups />
         </Container>
@@ -606,16 +558,16 @@ export default function Home() {
         <Container
           maxWidth="lg"
           sx={{
-            py: { xs: 7, md: 9 },
+            py: { xs: 9, md: 12 },
             display: "flex",
             flexDirection: { xs: "column", md: "row" },
-            alignItems: { xs: "flex-start", md: "center" },
+            alignItems: { xs: "flex-start", md: "flex-end" },
             justifyContent: "space-between",
-            gap: 3,
+            gap: 4,
           }}
         >
           <Box>
-            <Typography variant="h2" sx={{ fontSize: { xs: "1.8rem", md: "2.2rem" }, mb: 1 }}>
+            <Typography variant="h2" sx={{ fontSize: { xs: "2.8rem", md: "4rem" }, mb: 1.5 }}>
               Let&apos;s connect
             </Typography>
             <Typography sx={{ color: "#e3cfcc", maxWidth: 520 }}>
