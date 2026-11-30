@@ -1,6 +1,7 @@
 "use client";
 import { Alert, Box, Button, CircularProgress, Container, Grid, Stack, TextField, Typography } from "@mui/material";
 import { useState } from "react";
+import MailOutlineRoundedIcon from "@mui/icons-material/MailOutlineRounded";
 import { socialLinks } from "../components/socialLinks";
 
 const emptyForm = { name: "", email: "", message: "" };
@@ -55,6 +56,22 @@ export default function Contact() {
           </Typography>
 
           <Stack spacing={1.5}>
+            <Box
+              component="a"
+              href="mailto:hello@ellenlewis.dev"
+              sx={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 1.5,
+                color: "text.secondary",
+                fontWeight: 500,
+                width: "fit-content",
+                "&:hover": { color: "text.primary" },
+              }}
+            >
+              <MailOutlineRoundedIcon fontSize="small" />
+              hello@ellenlewis.dev
+            </Box>
             {socialLinks.map(({ href, label, Icon }) => (
               <Box
                 key={label}

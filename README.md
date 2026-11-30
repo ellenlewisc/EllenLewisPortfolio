@@ -1,6 +1,6 @@
 # Ellen Lewis Portfolio
 
-**Live site:** [ellenlewis.netlify.app](https://ellenlewis.netlify.app)
+**Live site:** [ellenlewis.dev](https://ellenlewis.dev)
 
 ![Ellen Lewis portfolio home page](ellenlewisportfolio/docs/screenshot.png)
 

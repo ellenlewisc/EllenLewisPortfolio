@@ -9,6 +9,7 @@ const sans = Inter({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://ellenlewis.dev"),
   title: "Ellen Lewis | Full-Stack Software Developer",
   description:
     "Ellen Lewis is a full-stack software developer in Halifax, Nova Scotia, delivering web applications with .NET, C#, React and Next.js from requirements to launch.",
