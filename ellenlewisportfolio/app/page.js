@@ -11,7 +11,7 @@ import ExperienceTimeline from "./components/experienceTimeline";
 const experience = [
   {
     role: "Software Developer",
-    company: "ImmediaC",
+    company: "Immediac",
     icon: "code",
     location: "Halifax, NS",
     dates: "Sep 2021 – Present",
@@ -24,7 +24,7 @@ const experience = [
     tech: [".NET", "C#", "SQL", "Azure", "JavaScript"],
   },
   {
-    role: "Software Developer (Contract through ImmediaC)",
+    role: "Software Developer (Contract through Immediac)",
     company: "Cougar Helicopters",
     icon: "flight",
     location: "St. John's, NL",
@@ -59,7 +59,7 @@ const experience = [
     tech: [],
   },
   {
-    role: "Conference Website Manager & Research Assistant",
+    role: "Conference Website Admin",
     company: "Wild Blueberry Research, Dalhousie co-op",
     icon: "leaf",
     location: "Truro, NS",
@@ -101,17 +101,17 @@ const volunteering = [
 const work = [
   {
     title: "NSTU Conference Platform",
-    context: "ImmediaC client project",
+    context: "Immediac client project",
     year: "2026",
     description:
-      "The Nova Scotia Teachers Union's conference registration and management platform. In the member portal, teachers register for a conference, rank their workshop choices and pay through Stripe. It's built to handle bursts of up to 10,000 teachers on registration day, when everyone signs in at once to get the conference they want. In the admin portal, staff set up each conference with fees, workshops, custom questions and capacity limits, or build one by importing a template submitted by volunteers. Each conference syncs to the NSTU public website. I led the rebuild of their legacy system into the platform they use today.",
+      "The Nova Scotia Teachers Union's conference registration and management platform. In the member portal, teachers register for a conference, rank their workshop choices and pay through Stripe. It's built to handle bursts of up to 10,000 teachers on registration day, when everyone signs in at once to get the conference they want. In the admin portal, staff set up each conference with fees, workshops, custom questions and capacity limits, or build one by importing a template submitted by volunteers. Each conference syncs to the NSTU public website. I led the redesign and rebuild of much of the platform.",
     tech: [".NET", "C#", "Stripe"],
     visual: { screenshot: "/images/work/nstu-conference.webp" },
     caseStudy: "https://immediac.com/our-work/nstu",
   },
   {
     title: "NSTU Member Registry",
-    context: "ImmediaC client project",
+    context: "Immediac client project",
     year: "2026",
     description:
       "The Nova Scotia Teachers Union's member registry, which holds over 20,000 member records. Staff and members each have their own portal, and access is controlled by role as well as by region and school, with different permissions allowed at each level. It also includes member and case management, bulk email and SMS, and PDF document generation. Users have one login across three platforms using their account on the union's public website, with required 2FA. I led the rebuild of their legacy system into a .NET 9 app on Azure, migrating the records from the old database and keeping the API structure the same so the conference platform kept working with it after the switch.",
@@ -120,12 +120,12 @@ const work = [
     caseStudy: "https://immediac.com/our-work/nstu",
   },
   {
-    title: "Energy Trading Platform",
-    context: "ImmediaC client project",
+    title: "Energy Atlantica Trading",
+    context: "Immediac client project",
     year: "2026",
     description:
-      "A data management and visualization platform for an energy arbitrage client, replacing their legacy Access database. Staff track daily pricing and transaction data in one place, with a dashboard of dynamic reports, pricing calculations and invoice generation. The app requires 2FA and keeps an audit log of all activity. An MCP server lets staff query and upload data from within the AI tools they already use, and at the client's request, anything uploaded through AI is held for review before it's saved. I led development and client communication, and migrated all of their existing data from the old database.",
-    tech: [".NET", "C#", "MCP Servers", "AI"],
+      "A data management and visualization platform for an energy arbitrage client, replacing their legacy Access database. Staff track daily pricing and transaction data in one place, with a dashboard of dynamic reports, pricing calculations and invoice generation. The app requires 2FA and keeps an audit log of all activity. An MCP server lets staff query their data and extract pricing and transaction data from documents, all from within the AI tools they already use, and at the client's request, anything uploaded through AI is held for review before it's saved. I led development and client communication, and migrated all of their existing data from the old database.",
+    tech: [".NET", "C#", "MCP", "SQL"],
     visual: { energyDashboard: true },
     caseStudy: "https://immediac.com/our-work/energy-atlantica",
   },
@@ -141,7 +141,7 @@ const work = [
   {
     title: "Pilot Training Platform",
     context: "Cougar Helicopters",
-    year: "2024 – 2025",
+    year: "2024",
     description:
       "A custom training platform that replaced Cougar Helicopters' old systems for tracking, managing and auditing pilot certifications. Pilots' positive feedback on the platform led Cougar to expand it to cover engineering training records as well.",
     tech: [".NET", "C#", "Next.js", "React", "SQL", "OpenIddict"],
@@ -149,7 +149,7 @@ const work = [
   },
   {
     title: "BIDR Platform",
-    context: "ImmediaC client project",
+    context: "Immediac client project",
     year: "2026",
     description:
       "A marketplace app for iOS, Android and the web that connects customers with local service providers. Customers describe a job to an AI assistant, which turns the conversation into a structured service request, and providers browse matching requests nearby. Every post goes through AI moderation before it goes live, and customers choose which contact details each provider can see. Built with React Native and Expo on a .NET backend, using Azure OpenAI for the AI features. I was one of three developers on the project.",
@@ -253,7 +253,7 @@ function Hero() {
                     "&:hover": { color: "secondary.main" },
                   }}
                 >
-                  ImmediaC
+                  Immediac
                 </Box>{" "}
                 for over 5 years.
               </Typography>
@@ -531,7 +531,7 @@ export default function Home() {
           </Stack>
 
           <Typography variant="body2" color="text.secondary" sx={{ mt: { xs: 8, md: 12 }, maxWidth: 640 }}>
-            NSTU screenshots are from ImmediaC&apos;s published case study, using test data. Other project images are illustrative mockups.
+            NSTU screenshots are from Immediac&apos;s published case study, using test data. Other project images are illustrative mockups.
           </Typography>
         </Container>
       </Box>

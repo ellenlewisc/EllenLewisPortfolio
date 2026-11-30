@@ -1,148 +1,196 @@
 "use client";
 import { useState } from "react";
-import { Box, Typography } from "@mui/material";
+import { Box, Stack, Typography } from "@mui/material";
+import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
+import FlightTakeoffRoundedIcon from "@mui/icons-material/FlightTakeoffRounded";
+import SchoolRoundedIcon from "@mui/icons-material/SchoolRounded";
+import RocketLaunchRoundedIcon from "@mui/icons-material/RocketLaunchRounded";
+import SpaRoundedIcon from "@mui/icons-material/SpaRounded";
+import WorkspacePremiumRoundedIcon from "@mui/icons-material/WorkspacePremiumRounded";
 import TechList from "./techList";
+
+const timelineIcons = {
+  code: CodeRoundedIcon,
+  flight: FlightTakeoffRoundedIcon,
+  school: SchoolRoundedIcon,
+  rocket: RocketLaunchRoundedIcon,
+  leaf: SpaRoundedIcon,
+  degree: WorkspacePremiumRoundedIcon,
+};
 
 function jobKey(job) {
   return `${job.company}-${job.role}`;
 }
 
-function ToggleMark({ open }) {
+function HighlightsPanel({ job }) {
   return (
     <Box
-      aria-hidden="true"
+      role="region"
+      aria-label={`${job.role} highlights`}
       sx={{
-        position: "relative",
-        width: 14,
-        height: 14,
-        flexShrink: 0,
-        mt: "0.45em",
-        "&::before, &::after": {
-          content: '""',
-          position: "absolute",
-          left: 0,
-          top: 6,
-          width: 14,
-          height: 2,
-          bgcolor: "currentColor",
-          transition: "transform 350ms var(--ease)",
-        },
-        "&::after": { transform: open ? "rotate(0deg)" : "rotate(90deg)" },
-        "@media (prefers-reduced-motion: reduce)": { "&::before, &::after": { transition: "none" } },
+        bgcolor: "background.paper",
+        border: 1,
+        borderColor: "divider",
+        borderRadius: 3,
+        p: { xs: 2.5, md: 4 },
       }}
-    />
+    >
+      <Typography sx={{ fontWeight: 600 }}>
+        {job.role}
+        <Box component="span" sx={{ color: "text.secondary", fontWeight: 400 }}>
+          {" "}· {job.company}
+        </Box>
+      </Typography>
+      {job.points.length > 0 && (
+        <Box
+          component="ul"
+          sx={{
+            pl: 2.5,
+            m: 0,
+            mt: 1.5,
+            color: "text.secondary",
+            columnCount: { xs: 1, md: job.points.length > 2 ? 2 : 1 },
+            columnGap: 6,
+          }}
+        >
+          {job.points.map((point) => (
+            <Typography component="li" key={point} variant="body2" sx={{ lineHeight: 1.7, mb: 1, breakInside: "avoid" }}>
+              {point}
+            </Typography>
+          ))}
+        </Box>
+      )}
+      <TechList items={job.tech} />
+    </Box>
   );
 }
 
 export default function ExperienceTimeline({ jobs }) {
-  const current = jobs.find((job) => job.dates.includes("Present")) ?? jobs[0];
-  const [openKey, setOpenKey] = useState(jobKey(current));
+  const current = jobs.find((job) => job.dates.includes("Present")) ?? jobs[jobs.length - 1];
+  const [selectedKey, setSelectedKey] = useState(jobKey(current));
+  const selected = jobs.find((job) => jobKey(job) === selectedKey);
 
   return (
-    <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0, borderTop: 1, borderColor: "primary.main" }}>
-      {jobs.map((job) => {
-        const key = jobKey(job);
-        const isOpen = key === openKey;
-        const hasDetail = job.points.length > 0 || job.tech.length > 0;
-        const panelId = `job-${key.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
+    <>
+      <Box
+        component="ol"
+        sx={{
+          listStyle: "none",
+          p: 0,
+          m: 0,
+          position: "relative",
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: `repeat(${jobs.length}, 1fr)` },
+          columnGap: 4,
+          "&::before": {
+            content: '""',
+            position: "absolute",
+            bgcolor: "divider",
+            backgroundImage: { md: "linear-gradient(90deg, #f3e2e2 0%, #a35d66 100%)" },
+            top: { xs: 28, md: 27 },
+            bottom: { xs: 28, md: "auto" },
+            left: { xs: 27, md: 28 },
+            right: { md: 28 },
+            width: { xs: 2, md: "auto" },
+            height: { md: 2 },
+          },
+        }}
+      >
+        {jobs.map((job) => {
+          const Icon = timelineIcons[job.icon];
+          const key = jobKey(job);
+          const isSelected = key === selectedKey;
 
-        return (
-          <Box component="li" key={key} sx={{ borderBottom: 1, borderColor: "divider" }}>
+          return (
             <Box
-              component={hasDetail ? "button" : "div"}
-              type={hasDetail ? "button" : undefined}
-              onClick={hasDetail ? () => setOpenKey(isOpen ? null : key) : undefined}
-              aria-expanded={hasDetail ? isOpen : undefined}
-              aria-controls={hasDetail ? panelId : undefined}
-              sx={{
-                all: "unset",
-                boxSizing: "border-box",
-                width: "100%",
-                display: "grid",
-                gridTemplateColumns: { xs: "1fr auto", md: "200px 1fr auto" },
-                columnGap: { xs: 2, md: 4 },
-                rowGap: 0.5,
-                alignItems: "start",
-                py: { xs: 2.5, md: 3.25 },
-                cursor: hasDetail ? "pointer" : "default",
-                "&:focus-visible": { outline: "2px solid", outlineColor: "secondary.main", outlineOffset: 4 },
-                "&:hover .job-role": hasDetail ? { color: "secondary.main" } : {},
-              }}
+              component="li"
+              key={key}
+              sx={{ position: "relative", pl: { xs: 9, md: 0 }, pb: { xs: 4, md: 0 }, "&:last-of-type": { pb: 0 } }}
             >
-              <Typography
-                variant="body2"
+              <Box
+                component="button"
+                type="button"
+                onClick={() => setSelectedKey(key)}
+                aria-expanded={isSelected}
                 sx={{
-                  gridColumn: { xs: "1 / 2", md: "1 / 2" },
-                  gridRow: { xs: 2, md: 1 },
-                  color: "text.secondary",
-                  fontVariantNumeric: "tabular-nums",
-                  pt: { md: "0.4em" },
+                  all: "unset",
+                  display: "block",
+                  width: "100%",
+                  cursor: "pointer",
+                  borderRadius: 2,
+                  "&:focus-visible": { outline: "2px solid", outlineColor: "secondary.main", outlineOffset: 4 },
+                  "&:hover .timeline-node": { transform: "scale(1.08) rotate(-6deg)" },
+                  "&:hover .timeline-role": { color: "secondary.main" },
                 }}
               >
-                {job.dates}
-                {job.dates.includes("Present") && (
-                  <Box component="span" sx={{ ml: 1, color: "secondary.main", fontWeight: 600 }}>
-                    Now
-                  </Box>
-                )}
-              </Typography>
-
-              <Box sx={{ gridColumn: { xs: "1 / 2", md: "2 / 3" }, gridRow: 1 }}>
-                <Typography
-                  className="job-role"
-                  component="h3"
+                <Box
+                  className="timeline-node"
+                  aria-hidden="true"
                   sx={{
-                    fontFamily: "var(--font-display), sans-serif",
-                    fontWeight: 700,
-                    fontSize: { xs: "1.35rem", md: "1.6rem" },
-                    lineHeight: 1.15,
-                    letterSpacing: "-0.02em",
-                    transition: "color 250ms var(--ease)",
+                    position: { xs: "absolute", md: "relative" },
+                    left: { xs: 0 },
+                    top: { xs: 0 },
+                    zIndex: 1,
+                    width: 56,
+                    height: 56,
+                    borderRadius: "50%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    bgcolor: isSelected ? "secondary.main" : "background.paper",
+                    color: isSelected ? "secondary.contrastText" : "secondary.main",
+                    border: 2,
+                    borderColor: "secondary.main",
+                    boxShadow: "0 0 0 6px #ffffff",
+                    mb: { md: 3 },
+                    transition: "transform 250ms ease, background-color 200ms ease",
+                    "@media (prefers-reduced-motion: reduce)": { transition: "none" },
                   }}
+                >
+                  <Icon />
+                </Box>
+
+                <Typography
+                  className="timeline-role"
+                  variant="subtitle1"
+                  component="h3"
+                  sx={{ fontWeight: 600, lineHeight: 1.3, color: isSelected ? "secondary.main" : "text.primary", transition: "color 200ms ease" }}
                 >
                   {job.role}
                 </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                <Stack direction="row" alignItems="center" flexWrap="wrap" useFlexGap sx={{ mt: 0.5, mb: 0.25, columnGap: 1, rowGap: 0.5 }}>
+                  <Typography variant="body2" sx={{ fontWeight: 600, color: "secondary.main", whiteSpace: "nowrap" }}>
+                    {job.dates}
+                  </Typography>
+                  {job.dates.includes("Present") && (
+                    <Box
+                      component="span"
+                      sx={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", color: "secondary.main", bgcolor: "secondary.light", borderRadius: 1, px: 0.75, py: 0.25 }}
+                    >
+                      Now
+                    </Box>
+                  )}
+                </Stack>
+                <Typography variant="body2" color="text.secondary">
                   {job.company.replaceAll("-", "‑")}, {job.location}
                 </Typography>
               </Box>
 
-              <Box sx={{ gridColumn: { xs: "2 / 3", md: "3 / 4" }, gridRow: 1, color: "text.primary", pt: { md: "0.35em" } }}>
-                {hasDetail && <ToggleMark open={isOpen} />}
-              </Box>
-            </Box>
-
-            {hasDetail && (
-              <Box
-                id={panelId}
-                role="region"
-                aria-label={`${job.role} highlights`}
-                sx={{
-                  display: "grid",
-                  gridTemplateRows: isOpen ? "1fr" : "0fr",
-                  transition: "grid-template-rows 450ms var(--ease)",
-                  "@media (prefers-reduced-motion: reduce)": { transition: "none" },
-                }}
-              >
-                <Box sx={{ overflow: "hidden", visibility: isOpen ? "visible" : "hidden", transition: "visibility 450ms" }}>
-                  <Box sx={{ pl: { md: "232px" }, pr: { md: 6 }, pb: { xs: 3, md: 4 } }}>
-                    {job.points.length > 0 && (
-                      <Box component="ul" sx={{ m: 0, pl: 2.25, color: "text.secondary", maxWidth: 720 }}>
-                        {job.points.map((point) => (
-                          <Typography component="li" key={point} sx={{ lineHeight: 1.7, mb: 1, "&::marker": { color: "#a35d66" } }}>
-                            {point}
-                          </Typography>
-                        ))}
-                      </Box>
-                    )}
-                    <TechList items={job.tech} />
-                  </Box>
+              {isSelected && (
+                <Box sx={{ display: { xs: "block", md: "none" }, mt: 2 }}>
+                  <HighlightsPanel job={job} />
                 </Box>
-              </Box>
-            )}
-          </Box>
-        );
-      })}
-    </Box>
+              )}
+            </Box>
+          );
+        })}
+      </Box>
+
+      {selected && (
+        <Box sx={{ display: { xs: "none", md: "block" }, mt: 4 }}>
+          <HighlightsPanel job={selected} />
+        </Box>
+      )}
+    </>
   );
 }
