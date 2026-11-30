@@ -229,14 +229,14 @@ function Hero() {
     <Box component="section" sx={{ bgcolor: "bloom.main" }}>
       <Container maxWidth="lg" sx={{ pt: { xs: 4, md: 6 }, pb: { xs: 8, md: 10 } }}>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 280px 1fr" }, gridTemplateRows: { md: "auto 1fr auto" }, columnGap: { md: 5 }, rowGap: 3, alignItems: "start" }}>
-          <Typography variant="h1" sx={{ gridColumn: { md: 1 }, gridRow: { md: 1 }, justifySelf: { md: "end" }, ml: { xs: "-0.05em", md: 0 }, mr: { md: 2 }, fontSize: big, lineHeight: 0.86, zIndex: 1 }}>Ellen</Typography>
-          <Stack sx={{ gridColumn: { md: 3 }, gridRow: { md: 1 }, textAlign: { md: "right" }, pt: { md: 2 } }}>
+          <Typography variant="h1" sx={{ order: { xs: 1, md: 0 }, gridColumn: { md: 1 }, gridRow: { md: 1 }, justifySelf: { md: "end" }, ml: { xs: "-0.05em", md: 0 }, mr: { md: 2 }, fontSize: big, lineHeight: 0.86, zIndex: 1 }}>Ellen</Typography>
+          <Stack sx={{ order: { xs: 3, md: 0 }, gridColumn: { md: 3 }, gridRow: { md: 1 }, textAlign: { md: "right" }, pt: { md: 2 } }}>
             <Typography sx={{ fontWeight: 600 }}>Full-stack software developer</Typography>
             <Typography sx={{ color: "text.secondary" }}>Halifax, NS · Remote</Typography>
           </Stack>
-          <Box component="img" src="/images/ellen-lewis.jpg" alt="Ellen Lewis" sx={{ gridColumn: { md: 2 }, gridRow: { md: "1 / 4" }, mt: { md: 9 }, display: "block", width: { xs: "100%", md: 280 }, aspectRatio: { xs: "3 / 2", md: "4 / 5" }, objectFit: "cover", objectPosition: "center 22%", borderRadius: "6px" }} />
-          <Typography variant="h1" sx={{ gridColumn: { md: 3 }, gridRow: { md: 2 }, alignSelf: "end", justifySelf: { md: "end" }, mr: { md: "-0.01em" }, color: "secondary.main", fontSize: big, lineHeight: 0.86, zIndex: 1, mt: { xs: -1, md: 0 } }}>Lewis</Typography>
-          <Box sx={{ gridColumn: { md: 1 }, gridRow: { md: 3 }, alignSelf: "end" }}>
+          <Box component="img" src="/images/ellen-lewis.jpg" alt="Ellen Lewis" sx={{ order: { xs: 4, md: 0 }, gridColumn: { md: 2 }, gridRow: { md: "1 / 4" }, mt: { md: 9 }, display: "block", width: { xs: "100%", md: 280 }, aspectRatio: { xs: "3 / 2", sm: "2 / 1", md: "4 / 5" }, objectFit: "cover", objectPosition: "center 22%", borderRadius: "6px" }} />
+          <Typography variant="h1" sx={{ order: { xs: 2, md: 0 }, gridColumn: { md: 3 }, gridRow: { md: 2 }, alignSelf: "end", justifySelf: { md: "end" }, ml: { xs: "-0.05em", md: 0 }, mr: { md: "-0.01em" }, color: "secondary.main", fontSize: big, lineHeight: 0.86, zIndex: 1, mt: { xs: -3, md: 0 } }}>Lewis</Typography>
+          <Box sx={{ order: { xs: 5, md: 0 }, gridColumn: { md: 1 }, gridRow: { md: 3 }, alignSelf: "end" }}>
               <Typography sx={{ fontSize: { xs: "1.15rem", md: "1.3rem" }, lineHeight: 1.55, maxWidth: 440 }}>
                 Delivering custom client solutions at{" "}
                 <Box
