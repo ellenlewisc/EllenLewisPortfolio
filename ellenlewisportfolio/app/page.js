@@ -2,32 +2,32 @@ import { Box, Button, Container, Grid, IconButton, Stack, Typography } from "@mu
 import Link from "next/link";
 import { socialLinks } from "./components/socialLinks";
 import FlightTrackingScreen from "./components/flightTrackingScreen";
-import EnergyDashboardScreen from "./components/energyDashboardScreen";
 import TrainingDashboardScreen from "./components/trainingDashboardScreen";
 import BidrPhonesScreen from "./components/bidrPhonesScreen";
 import TechList from "./components/techList";
 import ExperienceTimeline from "./components/experienceTimeline";
+import Reveal from "./components/reveal";
 
 const experience = [
   {
     role: "Software Developer",
     company: "Immediac",
+    file: "immediac.md",
     icon: "code",
     location: "Halifax, NS",
     dates: "Sep 2021 – Present",
     points: [
-      "Design, build and maintain websites and custom web applications for clients using .NET, SQL Server, Azure and a range of front-end frameworks.",
-      "Meet with clients to define scope, set timelines, demo new features and gather feedback.",
-      "Integrate third-party services, including payment processors, CRMs and AI tools.",
-      "Write project plans before development and test documentation before launch, so the team and client can give feedback early.",
+      "Full-stack developer responsible for designing, building, and maintaining client web applications and custom software solutions from initial requirements through deployment.",
+      "Lead client meetings and demos, turning feedback into improvements alongside designers and other developers.",
     ],
-    tech: [".NET", "C#", "SQL", "Azure", "JavaScript"],
+    tech: [".NET", "C#", "SQL", "JavaScript", "Azure", "MCP"],
   },
   {
     role: "Software Developer (Contract through Immediac)",
     company: "Cougar Helicopters",
+    file: "cougar.md",
     icon: "flight",
-    location: "St. John's, NL",
+    location: "St. John’s, NL",
     dates: "Mar 2024 – Dec 2025",
     points: [
       "Modernized internal systems by analyzing legacy codebases and rebuilding them as clean, maintainable web applications.",
@@ -38,6 +38,7 @@ const experience = [
   {
     role: "Teaching Assistant",
     company: "Dalhousie University",
+    file: "dalhousie-ta.md",
     icon: "school",
     location: "Halifax, NS",
     dates: "May 2021 – Sep 2021",
@@ -49,30 +50,31 @@ const experience = [
   {
     role: "Computer Science Instructor",
     company: "SuperNOVA, Dalhousie co-op",
+    file: "supernova.md",
     icon: "rocket",
     location: "Halifax, NS",
     dates: "Jan 2021 – May 2021",
     points: [
-      "Led youth workshops and helped design content introducing computer science through coding, animation and hands-on activities.",
-      "Designed and initiated the development of a website for the launch of a new high school space program.",
+      "Instructed youth coding workshops of up to 200 students and designed a website for a high school space program.",
     ],
     tech: [],
   },
   {
     role: "Conference Website Admin",
     company: "Wild Blueberry Research, Dalhousie co-op",
+    file: "wild-blueberry.md",
     icon: "leaf",
     location: "Truro, NS",
     dates: "Jun 2020 – Sep 2020",
     points: [
-      "Built and maintained two websites for the research program, keeping their platform up to date with conference information.",
-      "Supported day-to-day research operations: analyzing plant samples and keeping data records accurate.",
+      "Built and maintained two Dalhousie program websites and supported research data entry.",
     ],
     tech: [],
   },
   {
     role: "Bachelor of Computer Science",
     company: "Dalhousie University",
+    file: "dalhousie-degree.md",
     icon: "degree",
     location: "Halifax, NS",
     dates: "2018 – 2023",
@@ -104,9 +106,10 @@ const work = [
     context: "Immediac client project",
     year: "2026",
     description:
-      "The Nova Scotia Teachers Union's conference registration and management platform. In the member portal, teachers register for a conference, rank their workshop choices and pay through Stripe. It's built to handle bursts of up to 10,000 teachers on registration day, when everyone signs in at once to get the conference they want. In the admin portal, staff set up each conference with fees, workshops, custom questions and capacity limits, or build one by importing a template submitted by volunteers. Each conference syncs to the NSTU public website. I led the redesign and rebuild of much of the platform.",
+      "The Nova Scotia Teachers Union’s conference web app, serving over 20,000 members and built to handle up to 10,000 teachers registering at once. Member and admin portals cover conference setup, workshop ranking, capacity limits, template imports and Stripe payments.",
+    role: "I led the redesign and rebuild of much of the platform.",
     tech: [".NET", "C#", "Stripe"],
-    visual: { screenshot: "/images/work/nstu-conference.webp" },
+    visual: { screenshot: "/images/work/nstu-conference-registration.webp" },
     caseStudy: "https://immediac.com/our-work/nstu",
   },
   {
@@ -114,9 +117,10 @@ const work = [
     context: "Immediac client project",
     year: "2026",
     description:
-      "The Nova Scotia Teachers Union's member registry, which holds over 20,000 member records. Staff and members each have their own portal, and access is controlled by role as well as by region and school, with different permissions allowed at each level. It also includes member and case management, bulk email and SMS, and PDF document generation. Users have one login across three platforms using their account on the union's public website, with required 2FA. I led the rebuild of their legacy system into a .NET 9 app on Azure, migrating the records from the old database and keeping the API structure the same so the conference platform kept working with it after the switch.",
+      "The Nova Scotia Teachers Union’s member registry, holding over 20,000 member records, with separate staff and member portals and role-based access by region and school. It includes case management, bulk email and SMS, PDF generation, and one login with 2FA across three platforms.",
+    role: "I led the rebuild of their legacy system into a .NET 9 app on Azure, migrating all records while keeping the conference platform’s API working.",
     tech: [".NET", "C#", "SQL", "Azure", "Tailwind"],
-    visual: { screenshot: "/images/work/nstu-registry.webp" },
+    visual: { screenshot: "/images/work/nstu-registry-dashboard.webp" },
     caseStudy: "https://immediac.com/our-work/nstu",
   },
   {
@@ -124,9 +128,10 @@ const work = [
     context: "Immediac client project",
     year: "2026",
     description:
-      "A data management and visualization platform for an energy arbitrage client, replacing their legacy Access database. Staff track daily pricing and transaction data in one place, with a dashboard of dynamic reports, pricing calculations and invoice generation. The app requires 2FA and keeps an audit log of all activity. An MCP server lets staff query their data and extract pricing and transaction data from documents, all from within the AI tools they already use, and at the client's request, anything uploaded through AI is held for review before it's saved. I led development and client communication, and migrated all of their existing data from the old database.",
+      "A data management and visualization platform replacing an energy arbitrage client’s legacy Access database, with dynamic reports, pricing calculations, invoicing, 2FA and audit logging. An MCP server lets AI tools extract pricing and transaction data from documents, with every AI-submitted record sent to a review queue for human approval.",
+    role: "I led development and client communication, and migrated all of their existing data from the old database.",
     tech: [".NET", "C#", "MCP", "SQL"],
-    visual: { energyDashboard: true },
+    visual: { screenshot: "/images/work/energy-atlantica-dashboard.webp" },
     caseStudy: "https://immediac.com/our-work/energy-atlantica",
   },
   {
@@ -134,7 +139,8 @@ const work = [
     context: "Cougar Helicopters",
     year: "2025",
     description:
-      "A .NET Web API that connects Cougar Helicopters' VMO flight management system (their scheduling and dispatch software) to their internal systems. It syncs flight data in real time to the legacy display and monitoring screens used around the base, so everyone sees the same flight information. I was the main developer, working directly with Cougar's flight dispatch and IT teams.",
+      "A .NET Web API that connects Cougar Helicopters’ VMO flight management system (their scheduling and dispatch software) to their internal systems. It syncs flight data in real time to the legacy display and monitoring screens used around the base, so everyone sees the same flight information.",
+    role: "I was the main developer, working directly with Cougar’s flight dispatch and IT teams.",
     tech: [".NET", "C#", "SQL", "REST APIs"],
     visual: { flightMap: true },
   },
@@ -143,7 +149,8 @@ const work = [
     context: "Cougar Helicopters",
     year: "2024",
     description:
-      "A custom training platform that replaced Cougar Helicopters' old systems for tracking, managing and auditing pilot certifications. Pilots' positive feedback on the platform led Cougar to expand it to cover engineering training records as well.",
+      "A custom training platform replacing Cougar Helicopters’ old systems for tracking, managing and auditing pilot certifications, with role-based access. Pilots’ positive feedback led Cougar to expand the app to also cover engineering records.",
+    role: "I was one of two developers, working with Cougar’s pilots and administrative employees for requirements and feedback.",
     tech: [".NET", "C#", "Next.js", "React", "SQL", "OpenIddict"],
     visual: { trainingDashboard: true },
   },
@@ -152,7 +159,8 @@ const work = [
     context: "Immediac client project",
     year: "2026",
     description:
-      "A marketplace app for iOS, Android and the web that connects customers with local service providers. Customers describe a job to an AI assistant, which turns the conversation into a structured service request, and providers browse matching requests nearby. Every post goes through AI moderation before it goes live, and customers choose which contact details each provider can see. Built with React Native and Expo on a .NET backend, using Azure OpenAI for the AI features. I was one of three developers on the project.",
+      "A marketplace app for iOS, Android and the web that connects customers with local service providers. An AI assistant turns a customer’s job description into a structured request, every post passes AI moderation, and customers choose which contact details providers can see.",
+    role: "I was one of three developers on the project, working primarily on the web app and the .NET backend.",
     tech: ["React Native", "Expo", ".NET", "C#", "Azure OpenAI"],
     visual: { bidrPhones: true },
   },
@@ -221,23 +229,27 @@ function SectionHeading({ title }) {
 
 // ---------- hero ----------
 
-// Name split around the photo: "Ellen" top-left, "Lewis" bottom-right
+// Name fills the left column; the photo plate on the right matches its height
 function Hero() {
-  // Sized so each word fits inside its own column, clear of the photo
-  const big = { xs: "5.4rem", sm: "8rem", md: "calc((100vw - 408px) / 4.8)", lg: "10.2rem" };
   return (
     <Box component="section" sx={{ bgcolor: "bloom.main" }}>
-      <Container maxWidth="lg" sx={{ pt: { xs: 4, md: 6 }, pb: { xs: 8, md: 10 } }}>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 280px 1fr" }, gridTemplateRows: { md: "auto 1fr auto" }, columnGap: { md: 5 }, rowGap: 3, alignItems: "start" }}>
-          <Typography variant="h1" sx={{ order: { xs: 1, md: 0 }, gridColumn: { md: 1 }, gridRow: { md: 1 }, justifySelf: { md: "end" }, ml: { xs: "-0.05em", md: 0 }, mr: { md: 2 }, fontSize: big, lineHeight: 0.86, zIndex: 1 }}>Ellen</Typography>
-          <Stack sx={{ order: { xs: 3, md: 0 }, gridColumn: { md: 3 }, gridRow: { md: 1 }, textAlign: { md: "right" }, pt: { md: 2 } }}>
-            <Typography sx={{ fontWeight: 600 }}>Full-stack software developer</Typography>
-            <Typography sx={{ color: "text.secondary" }}>Halifax, NS · Remote</Typography>
-          </Stack>
-          <Box component="img" src="/images/ellen-lewis.jpg" alt="Ellen Lewis" sx={{ order: { xs: 4, md: 0 }, gridColumn: { md: 2 }, gridRow: { md: "1 / 4" }, mt: { md: 9 }, display: "block", width: { xs: "100%", md: 280 }, aspectRatio: { xs: "3 / 2", sm: "2 / 1", md: "4 / 5" }, objectFit: "cover", objectPosition: "center 22%", borderRadius: "6px" }} />
-          <Typography variant="h1" sx={{ order: { xs: 2, md: 0 }, gridColumn: { md: 3 }, gridRow: { md: 2 }, alignSelf: "end", justifySelf: { md: "end" }, ml: { xs: "-0.05em", md: 0 }, mr: { md: "-0.01em" }, color: "secondary.main", fontSize: big, lineHeight: 0.86, zIndex: 1, mt: { xs: -3, md: 0 } }}>Lewis</Typography>
-          <Box sx={{ order: { xs: 5, md: 0 }, gridColumn: { md: 1 }, gridRow: { md: 3 }, alignSelf: "end" }}>
-              <Typography sx={{ fontSize: { xs: "1.15rem", md: "1.3rem" }, lineHeight: 1.55, maxWidth: 440 }}>
+      <Container maxWidth="lg" sx={{ pt: { xs: 5, md: 8 }, pb: { xs: 7, md: 9 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 7fr) minmax(0, 4fr)" }, columnGap: 7, rowGap: 5, alignItems: "stretch" }}>
+          <Box sx={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: { xs: 3.5, md: 4 }, minWidth: 0 }}>
+            <Typography
+              id="hero-name"
+              variant="h1"
+              className="fadeUp"
+              sx={{ fontSize: { xs: "clamp(4.5rem, 33vw, 11rem)", md: "clamp(5.5rem, 21vw, 19rem)" }, lineHeight: 0.8, letterSpacing: "-0.045em", ml: "-0.04em" }}
+            >
+              Ellen
+              <Box component="span" sx={{ display: "block", color: "secondary.main" }}>
+                Lewis
+              </Box>
+            </Typography>
+
+            <Box className="fadeUp" style={{ animationDelay: "80ms" }}>
+              <Typography sx={{ fontSize: { xs: "1.15rem", md: "1.3rem" }, lineHeight: 1.55, maxWidth: "34ch" }}>
                 Delivering custom client solutions at{" "}
                 <Box
                   component="a"
@@ -260,7 +272,7 @@ function Hero() {
 
               <Stack direction="row" alignItems="center" useFlexGap sx={{ mt: 3.5, gap: 1 }}>
                 <Button component={Link} href="/contact" variant="contained" size="large">
-                  Get in touch
+                  Contact
                 </Button>
                 {socialLinks.map(({ href, label, Icon }) => (
                   <IconButton
@@ -276,7 +288,34 @@ function Hero() {
                   </IconButton>
                 ))}
               </Stack>
+            </Box>
+          </Box>
 
+          <Box
+            className="fadeUp"
+            style={{ animationDelay: "140ms" }}
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 2.25,
+              p: { xs: 2, sm: 3 },
+              borderRadius: { xs: "16px", md: "20px" },
+              background: "radial-gradient(80% 70% at 100% 0%, rgba(255,255,255,0.35), transparent 60%), linear-gradient(160deg, #b8707a 0%, #8f4c55 100%)",
+            }}
+          >
+            <Box sx={{ position: "relative", flex: { md: "1 1 auto" }, minHeight: { md: 300 }, aspectRatio: { xs: "1 / 1", sm: "16 / 10", md: "auto" }, borderRadius: "8px", overflow: "hidden", boxShadow: "0 24px 40px -24px rgba(42,29,27,0.6)" }}>
+              <Box
+                component="img"
+                src="/images/ellen-lewis.jpg"
+                alt="Ellen Lewis"
+                fetchPriority="high"
+                sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 22%" }}
+              />
+            </Box>
+            <Box sx={{ px: { xs: 0.5, sm: 0 }, pb: { xs: 0.5, sm: 0 } }}>
+              <Typography sx={{ fontWeight: 600, color: "#ffffff" }}>Full-stack software developer</Typography>
+              <Typography sx={{ color: "#fbe3e3" }}>Halifax, NS · Remote</Typography>
+            </Box>
           </Box>
         </Box>
       </Container>
@@ -290,7 +329,6 @@ function ProjectScreen({ project }) {
   const { visual } = project;
 
   if (visual.flightMap) return <FlightTrackingScreen />;
-  if (visual.energyDashboard) return <EnergyDashboardScreen />;
   if (visual.trainingDashboard) return <TrainingDashboardScreen />;
   if (visual.bidrPhones) return <BidrPhonesScreen />;
 
@@ -305,12 +343,48 @@ function ProjectScreen({ project }) {
   );
 }
 
-// The real screen sits flat and centred on a coloured plate, with even space on every side.
-// No 3D transforms, so screenshots stay sharp.
+// Screens sit flat on a coloured plate with no 3D transforms, so screenshots stay sharp
 const plates = [
   "#f3e2e2",
   "radial-gradient(80% 70% at 100% 0%, rgba(181,114,122,0.28), transparent 65%), linear-gradient(160deg, #4a332d 0%, #2a1d1b 100%)",
 ];
+
+function BrowserBar() {
+  const dot = { width: { xs: 6, md: 8 }, height: { xs: 6, md: 8 }, borderRadius: "50%", bgcolor: "#dccfcb" };
+
+  return (
+    <Box
+      aria-hidden="true"
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        gap: 1.5,
+        px: { xs: 1.25, md: 1.75 },
+        height: { xs: 22, md: 30 },
+        bgcolor: "#f6f1ef",
+        borderBottom: "1px solid #ece3e0",
+      }}
+    >
+      <Box sx={{ display: "flex", gap: { xs: "4px", md: "6px" }, width: { xs: 26, md: 36 }, flexShrink: 0 }}>
+        <Box sx={dot} />
+        <Box sx={dot} />
+        <Box sx={dot} />
+      </Box>
+      <Box
+        sx={{
+          flex: "0 1 55%",
+          mx: "auto",
+          minWidth: 0,
+          height: { xs: 12, md: 17 },
+          borderRadius: 999,
+          bgcolor: "#ffffff",
+          border: "1px solid #ece3e0",
+        }}
+      />
+      <Box sx={{ width: { xs: 26, md: 36 }, flexShrink: 0 }} />
+    </Box>
+  );
+}
 
 function ProjectVisual({ project, index }) {
   if (!project.visual) return null;
@@ -328,24 +402,27 @@ function ProjectVisual({ project, index }) {
         justifyContent: "center",
         "& .screen": {
           position: "relative",
-          width: "86%",
-          aspectRatio: "16 / 10",
+          width: project.visual.bidrPhones ? "100%" : "86%",
           overflow: "hidden",
-          borderRadius: "4px",
-          bgcolor: project.visual.flightMap ? "#0b1726" : "#ffffff",
-          boxShadow: "0 0 0 1px rgba(29,23,21,0.08), 0 24px 48px -28px rgba(29,23,21,0.35)",
-          transition: "transform 500ms var(--ease)",
+          borderRadius: { xs: "5px", md: "8px" },
+          ...(project.visual.bidrPhones
+            ? { overflow: "visible" }
+            : { bgcolor: "#ffffff", boxShadow: "0 0 0 1px rgba(29,23,21,0.08), 0 24px 48px -28px rgba(29,23,21,0.35)" }),
+          transition: "transform 300ms var(--ease)",
         },
         // Only clickable projects respond to hover; the rest stay still
         ...(project.caseStudy && {
           cursor: "pointer",
-          "&:hover .screen": { transform: "translateY(-6px)" },
+          "@media (hover: hover) and (pointer: fine)": { "&:hover .screen": { transform: "translateY(-6px)" } },
         }),
         "@media (prefers-reduced-motion: reduce)": { "& .screen": { transition: "none" } },
       }}
     >
       <Box className="screen">
-        <ProjectScreen project={project} />
+        {!project.visual.bidrPhones && <BrowserBar />}
+        <Box sx={{ position: "relative", aspectRatio: project.visual.bidrPhones ? "16 / 11" : "16 / 10", bgcolor: project.visual.flightMap ? "#0b1726" : project.visual.bidrPhones ? "transparent" : "#ffffff" }}>
+          <ProjectScreen project={project} />
+        </Box>
       </Box>
     </Box>
   );
@@ -358,8 +435,9 @@ function ProjectVisual({ project, index }) {
       href={project.caseStudy}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`View ${project.title} on immediac.com`}
-      sx={{ display: "block", borderRadius: "8px", "&:focus-visible": { outline: "3px solid #a35d66", outlineOffset: 4 } }}
+      tabIndex={-1}
+      aria-hidden="true"
+      sx={{ display: "block", borderRadius: "8px" }}
     >
       {stage}
     </Box>
@@ -377,12 +455,12 @@ function ProjectRow({ project, index }) {
         gridTemplateColumns: { xs: "1fr", md: flip ? "5fr 7fr" : "7fr 5fr" },
         columnGap: { md: 7 },
         rowGap: 3,
-        alignItems: "center",
+        alignItems: { xs: "center", md: "start" },
       }}
     >
-      <Box sx={{ order: { md: flip ? 2 : 1 } }}>
+      <Reveal sx={{ order: { md: flip ? 2 : 1 }, position: { md: "sticky" }, top: { md: 112 } }}>
         <ProjectVisual project={project} index={index} />
-      </Box>
+      </Reveal>
 
       <Box sx={{ order: { md: flip ? 1 : 2 } }}>
         <Stack direction="row" justifyContent="space-between" spacing={2} sx={{ mb: 1.5, pb: 1.5, borderBottom: 1, borderColor: "divider" }}>
@@ -396,7 +474,15 @@ function ProjectRow({ project, index }) {
         <Typography component="h3" sx={{ fontFamily: display, fontWeight: 700, fontSize: { xs: "1.9rem", md: "2.3rem" }, lineHeight: 1.05, letterSpacing: "-0.03em" }}>
           {project.title}
         </Typography>
-        <Typography color="text.secondary" sx={{ lineHeight: 1.7, mt: 2, fontSize: "0.975rem" }}>
+        {project.role && (
+          <Box sx={{ mt: 2.5, pl: 2, borderLeft: 2, borderColor: "secondary.main" }}>
+            <Typography sx={{ color: "secondary.main", fontWeight: 700, fontSize: "0.75rem", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+              My role
+            </Typography>
+            <Typography sx={{ fontWeight: 500, lineHeight: 1.55, mt: 0.25 }}>{project.role}</Typography>
+          </Box>
+        )}
+        <Typography color="text.secondary" sx={{ lineHeight: 1.7, mt: 2.5, fontSize: "0.975rem" }}>
           {project.description}
         </Typography>
         <TechList items={project.tech} />
@@ -406,7 +492,7 @@ function ProjectRow({ project, index }) {
             href={project.caseStudy}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`View ${project.title} on immediac.com`}
+            aria-label={`More about this project on immediac.com: ${project.title}`}
             sx={{
               display: "inline-block",
               mt: 2.5,
@@ -417,7 +503,7 @@ function ProjectRow({ project, index }) {
               backgroundPosition: "0 100%",
               backgroundRepeat: "no-repeat",
               pb: "2px",
-              transition: "color 250ms var(--ease), background-size 350ms var(--ease)",
+              transition: "color 250ms var(--ease), background-size 250ms var(--ease)",
               "&:hover": { color: "secondary.main", backgroundSize: "0% 1px", backgroundPosition: "100% 100%" },
             }}
           >
@@ -531,7 +617,7 @@ export default function Home() {
           </Stack>
 
           <Typography variant="body2" color="text.secondary" sx={{ mt: { xs: 8, md: 12 }, maxWidth: 640 }}>
-            NSTU screenshots are from Immediac&apos;s published case study, using test data. Other project images are illustrative mockups.
+            These images are test data or illustrative mockups due to client confidentiality.
           </Typography>
         </Container>
       </Box>
@@ -568,10 +654,10 @@ export default function Home() {
         >
           <Box>
             <Typography variant="h2" sx={{ fontSize: { xs: "2.8rem", md: "4rem" }, mb: 1.5 }}>
-              Let&apos;s connect
+              Let’s connect
             </Typography>
             <Typography sx={{ color: "#e3cfcc", maxWidth: 520 }}>
-              Have a question about something here? Send me a message and I&apos;ll get back to you.
+              Have a question about something here? Send me a message and I’ll get back to you.
             </Typography>
           </Box>
           <Button

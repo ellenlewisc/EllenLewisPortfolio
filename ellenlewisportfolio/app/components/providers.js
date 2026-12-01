@@ -31,8 +31,18 @@ const theme = createTheme({
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: {
-        root: { borderRadius: 6, paddingInline: 20, transition: "background-color 200ms var(--ease), color 200ms var(--ease)" },
+        root: { borderRadius: 6, paddingInline: 20, transition: "background-color 200ms var(--ease), color 200ms var(--ease), transform 160ms var(--ease)" },
         sizeLarge: { paddingBlock: 10, fontSize: "1rem" },
+      },
+    },
+    MuiIconButton: {
+      styleOverrides: {
+        root: { transition: "background-color 150ms var(--ease), color 150ms var(--ease), transform 160ms var(--ease)" },
+      },
+    },
+    MuiMenuItem: {
+      styleOverrides: {
+        root: { transition: "background-color 150ms var(--ease), transform 160ms var(--ease)" },
       },
     },
     MuiChip: {

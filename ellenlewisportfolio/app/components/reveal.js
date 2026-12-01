@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Box } from "@mui/material";
 
-// Fades content up once as it scrolls into view. Pass `delay` (ms) to stagger siblings.
+// Wipes content into view once as it scrolls in; styled by `.reveal` in globals.css.
 export default function Reveal({ children, delay = 0, component = "div", sx }) {
   const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
@@ -13,7 +14,7 @@ export default function Reveal({ children, delay = 0, component = "div", sx }) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          node.classList.add("is-visible");
+          setVisible(true);
           observer.disconnect();
         }
       },
@@ -25,7 +26,13 @@ export default function Reveal({ children, delay = 0, component = "div", sx }) {
   }, []);
 
   return (
-    <Box ref={ref} component={component} className="reveal" style={{ transitionDelay: `${delay}ms` }} sx={sx}>
+    <Box
+      ref={ref}
+      component={component}
+      className={visible ? "reveal is-visible" : "reveal"}
+      style={{ transitionDelay: `${delay}ms` }}
+      sx={sx}
+    >
       {children}
     </Box>
   );

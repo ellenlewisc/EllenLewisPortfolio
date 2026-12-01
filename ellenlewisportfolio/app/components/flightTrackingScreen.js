@@ -27,7 +27,7 @@ export default function FlightTrackingScreen() {
     <svg
       viewBox="0 0 1600 1000"
       role="img"
-      aria-label="Illustration of a helicopter flight tracking screen showing routes from St. John's to offshore platforms"
+      aria-label="Illustration of a helicopter flight tracking screen showing routes from St. John’s to offshore platforms"
       style={{ display: "block", width: "100%", height: "100%", fontFamily: "var(--font-sans), system-ui, sans-serif" }}
     >
       <rect width="1600" height="1000" fill="#0b1726" />
@@ -92,7 +92,7 @@ export default function FlightTrackingScreen() {
       <circle cx={base.x} cy={base.y} r="11" fill="#38bdf8" />
       <circle cx={base.x} cy={base.y} r="22" fill="none" stroke="#38bdf8" strokeWidth="3" />
       <text x={base.x - 30} y={base.y + 58} fill="#e2e8f0" fontSize="24" fontWeight="700" textAnchor="end">
-        St. John&apos;s
+        St. John’s
       </text>
 
       <rect width="1600" height="70" fill="#0f1f33" />
@@ -106,7 +106,7 @@ export default function FlightTrackingScreen() {
 
       <rect x="1150" y="70" width="450" height="930" fill="#0f1f33" />
       <text x="1190" y="140" fill="#94a3b8" fontSize="22" fontWeight="600">
-        Today&apos;s flights
+        Today’s flights
       </text>
       {flights.map((f, i) => {
         const y = 190 + i * 150;

@@ -34,11 +34,11 @@ export default function Contact() {
 
       if (!response.ok) throw new Error(`Form submission failed with status ${response.status}`);
 
-      setSubmitStatus({ type: "success", message: "Thanks for reaching out! I'll get back to you soon." });
+      setSubmitStatus({ type: "success", message: "Thanks for reaching out! I’ll get back to you soon." });
       setFormData(emptyForm);
     } catch (error) {
       console.error("Error submitting form:", error);
-      setSubmitStatus({ type: "error", message: "Something went wrong sending your message. Please try again." });
+      setSubmitStatus({ type: "error", message: "Something went wrong sending your message. Please try again, or email hello@ellenlewis.dev." });
     } finally {
       setIsSubmitting(false);
     }
@@ -52,7 +52,7 @@ export default function Contact() {
             Get in touch
           </Typography>
           <Typography color="text.secondary" sx={{ fontSize: "1.1rem", lineHeight: 1.75, mb: 4 }}>
-            Have a question about something here? Send me a message and I&apos;ll get back to you.
+            Have a question about something here? Send me a message and I’ll get back to you.
           </Typography>
 
           <Stack spacing={1.5}>
@@ -66,6 +66,7 @@ export default function Contact() {
                 color: "text.secondary",
                 fontWeight: 500,
                 width: "fit-content",
+                transition: "color 150ms var(--ease)",
                 "&:hover": { color: "text.primary" },
               }}
             >
@@ -86,6 +87,7 @@ export default function Contact() {
                   color: "text.secondary",
                   fontWeight: 500,
                   width: "fit-content",
+                  transition: "color 150ms var(--ease)",
                   "&:hover": { color: "text.primary" },
                 }}
               >
@@ -123,7 +125,7 @@ export default function Contact() {
               sx={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
             />
 
-            {submitStatus && <Alert severity={submitStatus.type}>{submitStatus.message}</Alert>}
+            {submitStatus && <Alert className="enter" severity={submitStatus.type}>{submitStatus.message}</Alert>}
 
             <TextField
               label="Name"
@@ -133,7 +135,7 @@ export default function Contact() {
               required
               fullWidth
               disabled={isSubmitting}
-              slotProps={{ htmlInput: { maxLength: 100 } }}
+              slotProps={{ htmlInput: { maxLength: 100, autoComplete: "name" } }}
             />
             <TextField
               label="Email"
@@ -144,7 +146,7 @@ export default function Contact() {
               required
               fullWidth
               disabled={isSubmitting}
-              slotProps={{ htmlInput: { maxLength: 254 } }}
+              slotProps={{ htmlInput: { maxLength: 254, autoComplete: "email", spellCheck: false } }}
             />
             <TextField
               label="Message"
@@ -166,8 +168,11 @@ export default function Contact() {
               startIcon={isSubmitting ? <CircularProgress size={18} color="inherit" /> : null}
               sx={{ alignSelf: { xs: "stretch", sm: "flex-start" } }}
             >
-              {isSubmitting ? "Sending..." : "Send message"}
+              {isSubmitting ? "Sending…" : "Send message"}
             </Button>
+            <Typography variant="body2" color="text.secondary">
+              Your details are only used to reply to your message.
+            </Typography>
           </Box>
         </Grid>
       </Grid>

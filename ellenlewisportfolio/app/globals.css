@@ -1,6 +1,7 @@
 html {
   color-scheme: light;
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 html,
@@ -26,18 +27,47 @@ a {
   text-decoration: none;
 }
 
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(163, 93, 102, 0.15);
+}
+
 ::selection {
   background: #a35d66;
   color: #ffffff;
 }
 
-section[id] {
-  scroll-margin-top: 80px;
-}
-
 /* One easing curve for the whole site */
 :root {
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.enter {
+  animation: enter 200ms var(--ease) both;
+}
+
+/* Clip the child, not .reveal itself, or IntersectionObserver sees a zero-size target */
+.reveal > * {
+  clip-path: inset(100% -16px -16px -16px);
+  transition: clip-path 900ms var(--ease);
+}
+
+.reveal.is-visible > * {
+  clip-path: inset(-16px);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .MuiButtonBase-root:active {
+    transform: scale(0.97);
+  }
 }
 
 .fadeUp {
@@ -53,6 +83,12 @@ section[id] {
   }
 }
 
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -62,5 +98,15 @@ section[id] {
     opacity: 1;
     transform: none;
     animation: none;
+  }
+
+  .enter {
+    animation-name: fade;
+  }
+
+  .reveal > *,
+  .reveal.is-visible > * {
+    clip-path: none;
+    transition: none;
   }
 }
