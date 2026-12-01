@@ -40,10 +40,15 @@ function jobKey(job) {
   return `${job.company}-${job.role}`;
 }
 
+function timelineOrg(job) {
+  const name = job.company.split(",")[0];
+  return job.note ? `${name}, ${job.note}` : name;
+}
+
 function codeLines(job) {
   return [
     { kind: "heading", text: `# ${job.role}` },
-    { kind: "meta", text: `${job.company}, ${job.location}  ·  ${job.dates}` },
+    { kind: "meta", text: `${job.company}${job.note ? ` (${job.note})` : ""}, ${job.location}  ·  ${job.dates}` },
     { kind: "blank" },
     ...job.points.map((text) => ({ kind: "point", text })),
     ...(job.tech.length ? [{ kind: "blank" }, { kind: "tech", tech: job.tech }] : []),
@@ -227,12 +232,13 @@ export default function ExperienceTimeline({ jobs }) {
           position: "relative",
           display: "grid",
           gridTemplateColumns: { xs: "1fr", md: `repeat(${jobs.length}, 1fr)` },
+          gridTemplateRows: { md: "repeat(4, auto)" },
           columnGap: `${columnGapPx}px`,
           "&::before": {
             content: '""',
             position: "absolute",
             bgcolor: "divider",
-            backgroundImage: { md: "linear-gradient(90deg, #f3e2e2 0%, #a35d66 100%)" },
+            backgroundImage: { md: "linear-gradient(90deg, #e3c4c7 0%, #a35d66 100%)" },
             top: { xs: nodeSizePx / 2, md: nodeSizePx / 2 - 1 },
             bottom: { xs: nodeSizePx / 2, md: "auto" },
             left: { xs: nodeSizePx / 2 - 1, md: nodeSizePx / 2 },
@@ -251,7 +257,16 @@ export default function ExperienceTimeline({ jobs }) {
             <Box
               component="li"
               key={key}
-              sx={{ position: "relative", minWidth: 0, pl: { xs: 9, md: 0 }, pb: { xs: 3.5, md: 0 }, "&:last-of-type": { pb: 0 } }}
+              sx={{
+                position: "relative",
+                minWidth: 0,
+                pl: { xs: 9, md: 0 },
+                pb: { xs: 3.5, md: 0 },
+                "&:last-of-type": { pb: 0 },
+                display: { md: "grid" },
+                gridRow: { md: "span 4" },
+                gridTemplateRows: { md: "subgrid" },
+              }}
             >
               <Box
                 component="button"
@@ -260,7 +275,10 @@ export default function ExperienceTimeline({ jobs }) {
                 aria-pressed={isSelected}
                 sx={{
                   all: "unset",
-                  display: "block",
+                  display: { xs: "block", md: "grid" },
+                  gridRow: { md: "span 4" },
+                  gridTemplateRows: { md: "subgrid" },
+                  alignItems: "start",
                   width: "100%",
                   minHeight: { xs: nodeSizePx, md: 0 },
                   cursor: "pointer",
@@ -308,14 +326,17 @@ export default function ExperienceTimeline({ jobs }) {
                 >
                   {job.role}
                 </Typography>
+                <Typography variant="body2" sx={{ mt: 0.5, fontWeight: 600, color: "secondary.main", whiteSpace: "nowrap" }}>
+                  {job.dates}
+                </Typography>
                 <Stack direction="row" alignItems="center" flexWrap="wrap" useFlexGap sx={{ mt: 0.5, columnGap: 1, rowGap: 0.5 }}>
-                  <Typography variant="body2" sx={{ fontWeight: 600, color: "secondary.main", whiteSpace: "nowrap" }}>
-                    {job.dates}
+                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.4 }}>
+                    {timelineOrg(job)}
                   </Typography>
                   {job.dates.includes("Present") && (
                     <Box
                       component="span"
-                      sx={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", color: "#8f4c55", bgcolor: "secondary.light", borderRadius: 1, px: 0.75, py: 0.25 }}
+                      sx={{ fontSize: "0.8rem", fontWeight: 700, color: "#8f4c55", bgcolor: "secondary.light", borderRadius: 999, px: 1, py: 0.25 }}
                     >
                       Now
                     </Box>

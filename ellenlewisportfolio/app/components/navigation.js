@@ -18,6 +18,7 @@ const navHeightPx = 64;
 export default function Navigation({ children }) {
   const pathname = usePathname();
   const onHome = pathname === "/";
+  const onContact = pathname === "/contact";
   const [menuAnchorEl, setMenuAnchorEl] = useState(null);
   const [heroNameVisible, setHeroNameVisible] = useState(onHome);
   const [activeId, setActiveId] = useState(null);
@@ -159,8 +160,9 @@ export default function Navigation({ children }) {
               <Button
                 component={Link}
                 href="/contact"
-                variant="outlined"
+                variant={onContact ? "contained" : "outlined"}
                 color="primary"
+                aria-current={onContact ? "page" : undefined}
                 sx={{
                   ml: 1.5,
                   borderColor: "primary.main",
@@ -200,7 +202,13 @@ export default function Navigation({ children }) {
                   {link.label}
                 </MenuItem>
               ))}
-              <MenuItem onClick={handleMenuClose} component={Link} href="/contact" sx={{ py: 1.25, fontWeight: 600 }}>
+              <MenuItem
+                onClick={handleMenuClose}
+                component={Link}
+                href="/contact"
+                selected={onContact}
+                sx={{ py: 1.25, fontWeight: 600, "&.Mui-selected": { color: "secondary.main" } }}
+              >
                 Contact
               </MenuItem>
             </Menu>

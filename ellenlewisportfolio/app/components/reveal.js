@@ -2,19 +2,29 @@
 import { useEffect, useRef, useState } from "react";
 import { Box } from "@mui/material";
 
-// Wipes content into view once as it scrolls in; styled by `.reveal` in globals.css.
+// Content stays visible until JS confirms it is below the fold, so slow hydration never hides it
 export default function Reveal({ children, delay = 0, component = "div", sx }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const [phase, setPhase] = useState("static");
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
 
+    let firstCheck = true;
     const observer = new IntersectionObserver(
       ([entry]) => {
+        if (firstCheck) {
+          firstCheck = false;
+          if (entry.isIntersecting) {
+            observer.disconnect();
+            return;
+          }
+          setPhase("armed");
+          return;
+        }
         if (entry.isIntersecting) {
-          setVisible(true);
+          setPhase("visible");
           observer.disconnect();
         }
       },
@@ -25,14 +35,10 @@ export default function Reveal({ children, delay = 0, component = "div", sx }) {
     return () => observer.disconnect();
   }, []);
 
+  const className = phase === "armed" ? "reveal" : phase === "visible" ? "reveal is-visible" : undefined;
+
   return (
-    <Box
-      ref={ref}
-      component={component}
-      className={visible ? "reveal is-visible" : "reveal"}
-      style={{ transitionDelay: `${delay}ms` }}
-      sx={sx}
-    >
+    <Box ref={ref} component={component} className={className} style={{ transitionDelay: `${delay}ms` }} sx={sx}>
       {children}
     </Box>
   );

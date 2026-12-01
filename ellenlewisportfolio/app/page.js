@@ -1,4 +1,4 @@
-import { Box, Button, Container, Grid, IconButton, Stack, Typography } from "@mui/material";
+import { Box, Button, Container, IconButton, Stack, Typography } from "@mui/material";
 import Link from "next/link";
 import { socialLinks } from "./components/socialLinks";
 import FlightTrackingScreen from "./components/flightTrackingScreen";
@@ -23,8 +23,9 @@ const experience = [
     tech: [".NET", "C#", "SQL", "JavaScript", "Azure", "MCP"],
   },
   {
-    role: "Software Developer (Contract through Immediac)",
+    role: "Software Developer",
     company: "Cougar Helicopters",
+    note: "contract through Immediac",
     file: "cougar.md",
     icon: "flight",
     location: "St. John’s, NL",
@@ -166,12 +167,18 @@ const work = [
   },
 ];
 
-const skills = [
-  { group: "Technical", items: [".NET", "Azure", "React", "Next.js", "Vue.js", "APIs", "Git", "AI & MCP integrations"] },
-  { group: "Languages", items: ["C#", "JavaScript", "SQL", "Python", "Java"] },
-  { group: "People & delivery", items: ["Client communication & demos", "Coaching & teaching", "Requirements gathering", "Scoping & estimation", "Planning & tracking", "Risk management"] },
-  { group: "Documentation", items: ["Project plans", "Decision records", "Test plans"] },
+const process = [
+  { step: "Requirements gathering" },
+  { step: "Scoping & estimation" },
+  { step: "Project plans" },
+  { step: "Design & build", detail: "Full-stack, with planning & tracking, decision records and risk management" },
+  { step: "Client communication & demos" },
+  { step: "Test plans" },
+  { step: "Deployment", detail: "Azure DevOps (CI/CD)" },
+  { step: "Maintenance", detail: "Ongoing improvements after launch" },
 ];
+
+const toolkit = [".NET", "C#", "Azure", "SQL", "JavaScript", "React", "Next.js", "Vue.js", "APIs", "Git", "AI & MCP integrations", "Python", "Java"];
 
 const doodleStroke = { fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round" };
 
@@ -325,7 +332,7 @@ function Hero() {
 
 // ---------- projects ----------
 
-function ProjectScreen({ project }) {
+function ProjectScreen({ project, eager }) {
   const { visual } = project;
 
   if (visual.flightMap) return <FlightTrackingScreen />;
@@ -337,7 +344,7 @@ function ProjectScreen({ project }) {
       component="img"
       src={visual.screenshot}
       alt={`${project.title} screenshot`}
-      loading="lazy"
+      loading={eager ? "eager" : "lazy"}
       sx={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "left top" }}
     />
   );
@@ -345,7 +352,7 @@ function ProjectScreen({ project }) {
 
 // Screens sit flat on a coloured plate with no 3D transforms, so screenshots stay sharp
 const plates = [
-  "#f3e2e2",
+  "radial-gradient(80% 70% at 100% 0%, rgba(255,255,255,0.35), transparent 60%), linear-gradient(160deg, #b8707a 0%, #8f4c55 100%)",
   "radial-gradient(80% 70% at 100% 0%, rgba(181,114,122,0.28), transparent 65%), linear-gradient(160deg, #4a332d 0%, #2a1d1b 100%)",
 ];
 
@@ -395,7 +402,7 @@ function ProjectVisual({ project, index }) {
         position: "relative",
         aspectRatio: "16 / 11",
         overflow: "hidden",
-        borderRadius: "4px",
+        borderRadius: { xs: "16px", md: "20px" },
         background: plates[index % 2],
         display: "flex",
         alignItems: "center",
@@ -421,7 +428,7 @@ function ProjectVisual({ project, index }) {
       <Box className="screen">
         {!project.visual.bidrPhones && <BrowserBar />}
         <Box sx={{ position: "relative", aspectRatio: project.visual.bidrPhones ? "16 / 11" : "16 / 10", bgcolor: project.visual.flightMap ? "#0b1726" : project.visual.bidrPhones ? "transparent" : "#ffffff" }}>
-          <ProjectScreen project={project} />
+          <ProjectScreen project={project} eager={index < 2} />
         </Box>
       </Box>
     </Box>
@@ -437,7 +444,7 @@ function ProjectVisual({ project, index }) {
       rel="noopener noreferrer"
       tabIndex={-1}
       aria-hidden="true"
-      sx={{ display: "block", borderRadius: "8px" }}
+      sx={{ display: "block", borderRadius: { xs: "16px", md: "20px" } }}
     >
       {stage}
     </Box>
@@ -463,24 +470,16 @@ function ProjectRow({ project, index }) {
       </Reveal>
 
       <Box sx={{ order: { md: flip ? 1 : 2 } }}>
-        <Stack direction="row" justifyContent="space-between" spacing={2} sx={{ mb: 1.5, pb: 1.5, borderBottom: 1, borderColor: "divider" }}>
-          <Typography variant="body2" color="secondary" sx={{ fontWeight: 600 }}>
-            {project.context}
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
-            {project.year}
-          </Typography>
-        </Stack>
-        <Typography component="h3" sx={{ fontFamily: display, fontWeight: 700, fontSize: { xs: "1.9rem", md: "2.3rem" }, lineHeight: 1.05, letterSpacing: "-0.03em" }}>
+        <Typography component="h3" sx={{ fontFamily: display, fontWeight: 700, fontSize: { xs: "1.9rem", md: "2.3rem" }, lineHeight: 1.05, letterSpacing: "-0.03em", textWrap: "balance" }}>
           {project.title}
         </Typography>
+        <Typography variant="body2" sx={{ mt: 1, color: "secondary.main", fontWeight: 600 }}>
+          {project.context}, {project.year}
+        </Typography>
         {project.role && (
-          <Box sx={{ mt: 2.5, pl: 2, borderLeft: 2, borderColor: "secondary.main" }}>
-            <Typography sx={{ color: "secondary.main", fontWeight: 700, fontSize: "0.75rem", letterSpacing: "0.08em", textTransform: "uppercase" }}>
-              My role
-            </Typography>
-            <Typography sx={{ fontWeight: 500, lineHeight: 1.55, mt: 0.25 }}>{project.role}</Typography>
-          </Box>
+          <Typography sx={{ mt: 2.5, pl: 2, borderLeft: 2, borderColor: "secondary.main", fontWeight: 500, lineHeight: 1.55 }}>
+            {project.role}
+          </Typography>
         )}
         <Typography color="text.secondary" sx={{ lineHeight: 1.7, mt: 2.5, fontSize: "0.975rem" }}>
           {project.description}
@@ -530,7 +529,7 @@ function Volunteering() {
             display: "grid",
             gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
             columnGap: 8,
-            borderRadius: { xs: "20px", md: "28px" },
+            borderRadius: { xs: "16px", md: "20px" },
             px: { xs: 3, md: 6 },
             py: { xs: 1, md: 2 },
             color: "#f6ecea",
@@ -555,16 +554,15 @@ function Volunteering() {
                   {Doodle && <Doodle />}
                 </Box>
                 <Box>
-                  <Typography variant="body2" sx={{ color: "#dba1a9", fontWeight: 600 }}>
-                    {item.dates}
-                  </Typography>
                   <Typography
                     component="h3"
-                    sx={{ mt: 0.5, fontWeight: 700, fontSize: { xs: "1.5rem", md: "1.75rem" }, lineHeight: 1.15, letterSpacing: "-0.02em" }}
+                    sx={{ fontWeight: 700, fontSize: { xs: "1.5rem", md: "1.75rem" }, lineHeight: 1.15, letterSpacing: "-0.02em" }}
                   >
                     {item.role}
                   </Typography>
-                  <Typography sx={{ color: "#cdb9b4" }}>{item.company}</Typography>
+                  <Typography sx={{ mt: 0.5, color: "#dba1a9", fontWeight: 600 }}>
+                    {item.company}, {item.dates}
+                  </Typography>
                   <Typography sx={{ color: "#e6d8d4", lineHeight: 1.7, mt: 1.5 }}>{item.description}</Typography>
                 </Box>
               </Box>
@@ -576,26 +574,57 @@ function Volunteering() {
   );
 }
 
-function SkillGroups() {
+function HowIWork() {
   return (
-    <Grid container spacing={{ xs: 5, md: 6 }}>
-      {skills.map((skill) => (
-        <Grid key={skill.group} size={{ xs: 12, sm: 6, md: 3 }}>
-          <Box>
-            <Typography component="h3" sx={{ fontWeight: 700, fontSize: "1.15rem", pb: 1.5, mb: 1.5, borderBottom: 2, borderColor: "secondary.main" }}>
-              {skill.group}
-            </Typography>
-            <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0 }}>
-              {skill.items.map((item) => (
-                <Typography component="li" key={item} color="text.secondary" sx={{ py: 0.5 }}>
-                  {item}
+    <>
+      <Box
+        component="ol"
+        sx={{
+          listStyle: "none",
+          m: 0,
+          p: 0,
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))", md: "repeat(4, minmax(0, 1fr))" },
+          columnGap: 5,
+          rowGap: { xs: 4, md: 6 },
+        }}
+      >
+        {process.map((item, index) => (
+          <Box component="li" key={item.step} sx={{ display: "grid", gridTemplateColumns: "auto minmax(0, 1fr)", columnGap: 2.5, alignItems: "baseline" }}>
+            <Box
+              component="span"
+              aria-hidden="true"
+              sx={{ fontFamily: display, fontWeight: 800, fontSize: { xs: "2.6rem", md: "3.2rem" }, lineHeight: 1, letterSpacing: "-0.04em", color: "secondary.main", minWidth: "1.1ch" }}
+            >
+              {index + 1}
+            </Box>
+            <Box>
+              <Typography component="h3" sx={{ fontWeight: 700, fontSize: { xs: "1.2rem", md: "1.3rem" }, lineHeight: 1.25, letterSpacing: "-0.01em" }}>
+                {item.step}
+              </Typography>
+              {item.detail && (
+                <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+                  {item.detail}
                 </Typography>
-              ))}
+              )}
             </Box>
           </Box>
-        </Grid>
-      ))}
-    </Grid>
+        ))}
+      </Box>
+
+      <Box sx={{ mt: { xs: 8, md: 10 }, pt: { xs: 4, md: 5 }, borderTop: 1, borderColor: "divider" }}>
+        <Typography component="h3" sx={{ fontFamily: display, fontWeight: 700, fontSize: { xs: "1.6rem", md: "2rem" }, letterSpacing: "-0.03em", mb: 2.5 }}>
+          What I work with
+        </Typography>
+        <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "flex", flexWrap: "wrap", gap: 1.25 }}>
+          {toolkit.map((tool) => (
+            <Box component="li" key={tool} sx={{ px: 1.75, py: 0.75, borderRadius: 999, bgcolor: "bloom.main", fontWeight: 500, fontSize: "0.95rem" }}>
+              {tool}
+            </Box>
+          ))}
+        </Box>
+      </Box>
+    </>
   );
 }
 
@@ -636,36 +665,30 @@ export default function Home() {
       <Box component="section" id="skills" sx={{ borderTop: 1, borderColor: "divider" }}>
         <Container maxWidth="lg" sx={{ py: { xs: 10, md: 16 } }}>
           <SectionHeading title="How I work" />
-          <SkillGroups />
+          <HowIWork />
         </Container>
       </Box>
 
-      <Box component="section" sx={{ bgcolor: "primary.main", color: "primary.contrastText" }}>
-        <Container
-          maxWidth="lg"
-          sx={{
-            py: { xs: 9, md: 12 },
-            display: "flex",
-            flexDirection: { xs: "column", md: "row" },
-            alignItems: { xs: "flex-start", md: "flex-end" },
-            justifyContent: "space-between",
-            gap: 4,
-          }}
-        >
-          <Box>
-            <Typography variant="h2" sx={{ fontSize: { xs: "2.8rem", md: "4rem" }, mb: 1.5 }}>
-              Let’s connect
-            </Typography>
-            <Typography sx={{ color: "#e3cfcc", maxWidth: 520 }}>
-              Have a question about something here? Send me a message and I’ll get back to you.
-            </Typography>
-          </Box>
+      <Box
+        component="section"
+        sx={{
+          color: "primary.contrastText",
+          background: "radial-gradient(60% 90% at 100% 0%, rgba(181,114,122,0.28), transparent 65%), linear-gradient(160deg, #4a332d 0%, #2a1d1b 100%)",
+        }}
+      >
+        <Container maxWidth="lg" sx={{ py: { xs: 9, md: 12 } }}>
+          <Typography variant="h2" sx={{ fontSize: { xs: "2.8rem", md: "4rem" }, mb: 2 }}>
+            Let’s connect
+          </Typography>
+          <Typography sx={{ color: "#e3cfcc", maxWidth: "34ch", fontSize: { xs: "1.15rem", md: "1.3rem" }, lineHeight: 1.55 }}>
+            Have a question about something here? Send me a message and I’ll get back to you.
+          </Typography>
           <Button
             component={Link}
             href="/contact"
             variant="contained"
             size="large"
-            sx={{ bgcolor: "#ffffff", color: "primary.main", "&:hover": { bgcolor: "secondary.light" } }}
+            sx={{ mt: 3.5, bgcolor: "#ffffff", color: "primary.main", "&:hover": { bgcolor: "secondary.light" } }}
           >
             Contact
           </Button>
