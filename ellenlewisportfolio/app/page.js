@@ -108,7 +108,7 @@ const work = [
     year: "2026",
     description:
       "The Nova Scotia Teachers Union’s conference web app, serving over 20,000 members and built to handle up to 10,000 teachers registering at once. Member and admin portals cover conference setup, workshop ranking, capacity limits, template imports and Stripe payments.",
-    role: "I led the redesign and rebuild of much of the platform.",
+    role: "I led the complete redesign and rebuild of most of the platform.",
     tech: [".NET", "C#", "Stripe"],
     visual: { screenshot: "/images/work/nstu-conference-registration.webp" },
     caseStudy: "https://immediac.com/our-work/nstu",
