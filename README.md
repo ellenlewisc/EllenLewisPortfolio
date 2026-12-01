@@ -2,15 +2,19 @@
 
 **Live site:** [ellenlewis.dev](https://ellenlewis.dev)
 
-![Ellen Lewis portfolio home page](ellenlewisportfolio/docs/screenshot.png)
+<p>
+  <img src="ellenlewisportfolio/docs/screenshot.png" alt="Ellen Lewis portfolio home page on desktop" width="73%">
+  <img src="ellenlewisportfolio/docs/screenshot-mobile.png" alt="Ellen Lewis portfolio home page on a phone" width="24%">
+</p>
 
-My personal portfolio site covering my experience as a software developer, recent projects, education, volunteering and skills, and has a contact form.
+My portfolio site. It shows recent client projects, my work history, volunteering and how I work, and has a contact form.
 
 ## Tech stack
 
-- **Next.js 15** (App Router), exported as a fully static site
+- **Next.js 15** (App Router), exported as a static site
 - **React 19**
 - **MUI 7** with Emotion, styled through the `sx` prop and a custom espresso and rose theme
+- **Self-hosted fonts:** Cabinet Grotesk and Switzer from Fontshare, and JetBrains Mono
 - **Netlify** for hosting and form handling
 - **pnpm** for packages
 
@@ -35,24 +39,27 @@ The output goes to `out/`.
 
 ```
 app/
-  page.js                  Home page: experience, projects, education, skills
+  page.js                  Home page: hero, projects, experience, volunteering, how I work
   contact/page.js          Contact form
   layout.js                Fonts, metadata and the site shell
+  globals.css              Shared easing, entrance animations and the scroll-in reveal
   icon.svg                 Favicon
+  fonts/                   Font files and their licences
   components/
     providers.js           MUI theme
-    navigation.js          Header and footer
-    deviceMockup.js        Monitor and scene used in the hero
-    experienceTimeline.js  Clickable work timeline
-    techList.js            Technology tags
+    navigation.js          Header with current-section highlighting, and footer
+    experienceTimeline.js  Clickable timeline with the code-editor details panel
+    reveal.js              Wipes project screenshots into view on scroll
+    techList.js            Technology list under each project
+    socialLinks.js         LinkedIn and GitHub links
     *Screen.js             Code-drawn project mockups
 public/
   images/                  Profile photo and project screenshots
   __forms.html             Hidden form so Netlify can detect the contact form
-  _headers                 Netlify response headers
+  _headers                 Netlify security and cache headers
 ```
 
-Most content (experience, projects, volunteering, skills) is stored as data arrays at the top of `app/page.js`. Edit those arrays to update the site.
+Most content (projects, experience, volunteering and the how-I-work steps) lives in data arrays at the top of `app/page.js`. Edit those arrays to update the site.
 
 ## Deployment
 
@@ -60,4 +67,8 @@ The site deploys to Netlify as a static export (`output: "export"` in `next.conf
 
 ## Client work
 
-Client projects were built at [ImmediaC](https://immediac.com), which owns that work, and each one links to ImmediaC's case study where available. The NSTU screens come from ImmediaC's published case study and use test data. All other project images are illustrative mockups drawn in code, not real product screens or client data.
+Client projects were built at [ImmediaC](https://immediac.com), which owns that work, and each one links to ImmediaC's case study where one exists. Screenshots use test data or made-up numbers, and the Cougar Helicopters and BIDR images are mockups drawn in code. No real client data appears on the site.
+
+## Fonts
+
+Cabinet Grotesk and Switzer are used under the [Fontshare Free Font License](ellenlewisportfolio/app/fonts/Fontshare-FFL-LICENSE.txt). JetBrains Mono is used under the [SIL Open Font License 1.1](ellenlewisportfolio/app/fonts/JetBrainsMono-OFL.txt).
