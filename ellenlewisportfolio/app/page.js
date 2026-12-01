@@ -247,7 +247,7 @@ function Hero() {
               id="hero-name"
               variant="h1"
               className="fadeUp"
-              sx={{ fontSize: { xs: "clamp(4.5rem, 33vw, 11rem)", md: "clamp(5.5rem, 21vw, 19rem)" }, lineHeight: 0.8, letterSpacing: "-0.045em", ml: "-0.04em" }}
+              sx={{ fontSize: { xs: "clamp(4.5rem, 33vw, 11rem)", md: "clamp(5.5rem, min(21vw, 62vh - 230px), 19rem)" }, lineHeight: 0.8, letterSpacing: "-0.045em", ml: "-0.04em" }}
             >
               Ellen
               <Box component="span" sx={{ display: "block", color: "secondary.main" }}>

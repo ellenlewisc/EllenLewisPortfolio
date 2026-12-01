@@ -47,14 +47,24 @@ button {
   animation: enter 200ms var(--ease) both;
 }
 
-/* Clip the child, not .reveal itself, or IntersectionObserver sees a zero-size target */
-.reveal > * {
-  clip-path: inset(100% -16px -16px -16px);
-  transition: clip-path 900ms var(--ease);
+/* Scroll-driven, so it never waits on JavaScript; browsers without support just show the content */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal > * {
+      animation: reveal-wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+  }
 }
 
-.reveal.is-visible > * {
-  clip-path: inset(-16px);
+@keyframes reveal-wipe {
+  from {
+    clip-path: inset(100% -16px -16px -16px);
+  }
+  to {
+    clip-path: inset(-16px);
+  }
 }
 
 @keyframes enter {
@@ -102,11 +112,5 @@ button {
 
   .enter {
     animation-name: fade;
-  }
-
-  .reveal > *,
-  .reveal.is-visible > * {
-    clip-path: none;
-    transition: none;
   }
 }
