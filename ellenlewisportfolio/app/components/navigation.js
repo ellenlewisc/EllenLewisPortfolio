@@ -100,7 +100,7 @@ export default function Navigation() {
         </Link>
 
         <nav aria-label="Sections" className="relative">
-          <div className="flex items-center gap-1 rounded-full bg-[rgba(252,240,235,0.78)] py-[5px] pr-[5px] pl-2 shadow-[inset_0_1px_0_rgba(255,255,255,.7),0_8px_24px_-16px_rgba(59,34,41,.45)] backdrop-blur-md md:pl-4">
+          <div className="flex items-center gap-1 rounded-full bg-[rgba(252,240,235,0.78)] py-1 pr-1 pl-2 shadow-[inset_0_1px_0_rgba(255,255,255,.7),0_8px_24px_-16px_rgba(59,34,41,.45)] backdrop-blur-md md:pl-4">
             <ul className="hidden items-center gap-1 md:flex">
               {navLinks.map((link) => {
                 const isActive = activeId === link.id;
@@ -121,7 +121,7 @@ export default function Navigation() {
                 );
               })}
             </ul>
-            <Link href="/contact" aria-current={onContact ? "page" : undefined} className="btn ml-1 h-10 px-[18px] text-[0.95rem]">
+            <Link href="/contact" aria-current={onContact ? "page" : undefined} className="btn ml-1 h-10 px-5 text-[0.95rem]">
               Contact
             </Link>
             <button

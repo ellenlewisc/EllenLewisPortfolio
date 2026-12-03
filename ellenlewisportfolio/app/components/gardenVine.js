@@ -172,13 +172,13 @@ export default function GardenVine({ steps }) {
               <span data-node aria-hidden="true" className="col-start-1 row-start-1 ml-[26px] h-px w-px justify-self-start md:col-start-2 md:ml-0 md:justify-self-center" />
               <div
                 data-step-text
-                className={`col-start-2 row-start-1 flex max-w-[26rem] items-baseline gap-[18px] ${left ? "md:col-start-1 md:flex-row-reverse md:justify-self-end md:text-right" : "md:col-start-3"}`}
+                className={`col-start-2 row-start-1 flex max-w-[26rem] items-baseline gap-4 ${left ? "md:col-start-1 md:flex-row-reverse md:justify-self-end md:text-right" : "md:col-start-3"}`}
               >
                 <span aria-hidden="true" className="display text-[2.2rem] leading-none text-rose md:text-5xl">
                   {i + 1}
                 </span>
                 <div>
-                  <h3 className="text-[1.2rem] leading-[1.3] font-semibold">{step.title}</h3>
+                  <h3 className="text-[1.2rem] leading-[1.3] font-medium">{step.title}</h3>
                   {step.detail && <p className="mt-1 text-lead-soft">{step.detail}</p>}
                 </div>
               </div>

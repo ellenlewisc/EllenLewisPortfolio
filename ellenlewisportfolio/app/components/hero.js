@@ -47,14 +47,6 @@ export default function Hero() {
       style={{ background: "radial-gradient(120% 90% at 85% 10%, #fdf0e6 0%, transparent 55%), linear-gradient(100deg, #eeccc4 0%, #f2d6cf 45%, #fbebe4 100%)" }}
     >
       <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 opacity-35 mix-blend-multiply"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .36 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-        }}
-      />
-      <div
         data-beam
         aria-hidden="true"
         className="absolute -inset-y-[10%] right-[-10%] left-[20%] -z-10 blur-[6px]"
@@ -94,7 +86,7 @@ export default function Hero() {
             </Link>
             {socialLinks.map(({ href, label, Icon }) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="icon-link text-lead">
-                <Icon className="h-[22px] w-[22px]" />
+                <Icon className="h-6 w-6" />
               </a>
             ))}
           </div>
@@ -104,10 +96,10 @@ export default function Hero() {
           <Laptop play={typing.play} instant={typing.instant} />
           <div
             data-fade
-            className="relative -mt-0.5 -ml-[4%] w-[108%] rounded-t-md px-[22px] pt-4 pb-[18px] text-center"
+            className="relative -mt-0.5 -ml-[4%] w-[108%] rounded-t-md px-6 pt-4 pb-5 text-center"
             style={{ background: "linear-gradient(180deg, #ecc9bd, #e2b9ac)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.6), 0 -1px 0 rgba(59,34,41,.08)" }}
           >
-            <p className="font-semibold">Full-stack software developer</p>
+            <p className="font-medium">Full-stack software developer</p>
             <p className="text-[0.95rem] text-lead-soft">Halifax, NS · Remote</p>
           </div>
         </div>

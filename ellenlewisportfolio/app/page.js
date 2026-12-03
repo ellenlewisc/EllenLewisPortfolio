@@ -163,7 +163,6 @@ const process = [
 ];
 
 const toolkit = [".NET", "C#", "Azure", "SQL", "JavaScript", "React", "Next.js", "Vue.js", "APIs", "Git", "AI & MCP integrations", "Java"];
-const tileColors = ["#f6c9d3", "#cfe2c4", "#fbe4e8", "#bcd6ae", "#f2b6c4", "#e6f0de"];
 const glassTints = ["rose", "sage", "amber"];
 
 const doodleStroke = { fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round" };
@@ -216,11 +215,11 @@ function SectionTitle({ children }) {
 
 function BrowserBar() {
   return (
-    <div aria-hidden="true" className="flex h-[22px] items-center gap-1.5 border-b border-[#eee2de] bg-[#f8f1ee] px-2.5 md:h-7 md:px-3.5">
+    <div aria-hidden="true" className="flex h-6 items-center gap-1.5 border-b border-line bg-[#f8f1ee] px-2.5 md:h-7 md:px-3.5">
       <span className="h-1.5 w-1.5 rounded-full bg-[#e2d2cd] md:h-2 md:w-2" />
       <span className="h-1.5 w-1.5 rounded-full bg-[#e2d2cd] md:h-2 md:w-2" />
       <span className="h-1.5 w-1.5 rounded-full bg-[#e2d2cd] md:h-2 md:w-2" />
-      <span className="mx-auto h-3 flex-[0_1_50%] rounded-full border border-[#eee2de] bg-white md:h-[15px]" />
+      <span className="mx-auto h-3 flex-[0_1_50%] rounded-full border border-line bg-white md:h-4" />
     </div>
   );
 }
@@ -329,13 +328,9 @@ function HowIWork() {
         <SectionTitle>How I work</SectionTitle>
         <GardenVine steps={process} />
         <h3 className="display mt-6 mb-6 text-[2rem] font-[480]">What I work with</h3>
-        <ul className="flex flex-wrap gap-1.5">
-          {toolkit.map((tool, i) => (
-            <li
-              key={tool}
-              className="relative rounded-md px-[18px] py-3.5 font-semibold shadow-[inset_2px_2px_0_rgba(255,255,255,.55),inset_-2px_-2px_0_rgba(59,34,41,.08)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:bg-[linear-gradient(135deg,rgba(255,255,255,.45),transparent_45%)] after:content-['']"
-              style={{ background: tileColors[i % tileColors.length] }}
-            >
+        <ul className="flex flex-wrap gap-2">
+          {toolkit.map((tool) => (
+            <li key={tool} className="rounded-lg border border-line bg-wall-light px-4 py-3 font-medium">
               {tool}
             </li>
           ))}
@@ -351,10 +346,10 @@ function LetsConnect() {
       <NightGarden id="connect" />
       <div className="wrap relative">
         <h2 className="display text-[clamp(2.8rem,6vw,4.6rem)] leading-none font-[460] tracking-[-0.02em]">Let’s connect</h2>
-        <p className="mt-[18px] max-w-[36ch] text-[1.2rem] leading-[1.55] text-moon-soft">
+        <p className="mt-5 max-w-[36ch] text-[1.2rem] leading-[1.55] text-moon-soft">
           Have a question about something here? Send me a message and I’ll get back to you.
         </p>
-        <Link href="/contact" className="btn btn-lantern mt-[30px]">
+        <Link href="/contact" className="btn btn-lantern mt-8">
           Contact
         </Link>
       </div>

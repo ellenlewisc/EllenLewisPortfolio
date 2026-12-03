@@ -7,7 +7,7 @@ import { socialLinks } from "../components/socialLinks";
 const emptyForm = { name: "", email: "", message: "" };
 
 const fieldClass =
-  "mt-2 block w-full rounded-xl border border-[#e3cfc4] bg-white/80 px-4 py-3 text-base text-lead transition-[border-color,box-shadow] duration-150 placeholder:text-lead-soft/60 focus:border-rose focus:shadow-[0_0_0_3px_rgba(217,112,140,.25)] focus:outline-none disabled:opacity-60";
+  "mt-2 block w-full rounded-xl border border-line bg-white/80 px-4 py-3 text-base text-lead transition-[border-color,box-shadow] duration-150 placeholder:text-lead-soft/60 focus:border-rose focus:shadow-[0_0_0_3px_rgba(217,112,140,.25)] focus:outline-none disabled:opacity-60";
 
 export default function Contact() {
   const [formData, setFormData] = useState(emptyForm);
@@ -46,7 +46,7 @@ export default function Contact() {
 
   return (
     <section
-      className="relative min-h-screen overflow-hidden pt-[350px] pb-[clamp(72px,10vw,120px)] text-moon"
+      className="relative min-h-screen overflow-hidden pt-[352px] pb-[clamp(72px,10vw,120px)] text-moon"
       style={{ background: "radial-gradient(80% 90% at 70% 0%, #1f3a2b 0%, #13221a 65%)" }}
     >
       <NightGarden id="contact" />
@@ -82,11 +82,10 @@ export default function Contact() {
         </div>
 
         <div className="relative">
-          <div aria-hidden="true" className="pointer-events-none absolute -inset-10 rounded-[48px] bg-[radial-gradient(50%_50%_at_50%_50%,rgba(255,217,160,.2),transparent_100%)]" />
           <form
             name="contact"
             onSubmit={handleSubmit}
-            className="relative flex flex-col gap-5 rounded-[22px] bg-paper p-6 text-lead shadow-[0_0_0_1px_rgba(255,217,160,.35),0_40px_80px_-30px_rgba(0,0,0,.6)] md:rounded-[28px] md:p-10"
+            className="relative flex flex-col gap-5 rounded-[22px] bg-paper p-6 text-lead shadow-[0_0_0_1px_rgba(255,255,255,.08),0_40px_80px_-30px_rgba(0,0,0,.6)] md:rounded-[28px] md:p-10"
           >
             <input type="hidden" name="form-name" value="contact" />
             <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
@@ -102,7 +101,7 @@ export default function Contact() {
               )}
             </div>
 
-            <label className="block font-semibold">
+            <label className="block font-medium">
               Name
               <input
                 name="name"
@@ -115,7 +114,7 @@ export default function Contact() {
                 className={fieldClass}
               />
             </label>
-            <label className="block font-semibold">
+            <label className="block font-medium">
               Email
               <input
                 type="email"
@@ -130,7 +129,7 @@ export default function Contact() {
                 className={fieldClass}
               />
             </label>
-            <label className="block font-semibold">
+            <label className="block font-medium">
               Message
               <textarea
                 name="message"

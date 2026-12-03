@@ -84,7 +84,7 @@ export default function GlassStage({ tint = "rose", seed = 1, href, label, child
       </svg>
       <div
         data-screen
-        className={`relative w-full transition-transform duration-300 ease-(--ease-out) motion-reduce:transition-none ${href ? "[@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-[5px]" : ""}`}
+        className={`relative w-full transition-transform duration-300 ease-(--ease-out) motion-reduce:transition-none ${href ? "[@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-1" : ""}`}
       >
         {children}
       </div>

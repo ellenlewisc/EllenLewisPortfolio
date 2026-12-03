@@ -29,12 +29,12 @@ function JobNote({ job, pointerLeft }) {
       role="region"
       aria-live="polite"
       aria-label={`${job.role} at ${timelineOrg(job)}`}
-      className="relative rounded-2xl border border-[#eedad3] bg-[#fffaf7] px-6 py-6 shadow-[0_30px_60px_-36px_rgba(59,34,41,0.35)] md:px-9 md:py-8"
+      className="relative rounded-2xl border border-line bg-[#fffaf7] px-6 py-6 shadow-[0_30px_60px_-36px_rgba(59,34,41,0.35)] md:px-9 md:py-8"
     >
       {pointerLeft && (
         <span
           aria-hidden="true"
-          className="absolute -top-[9px] h-4 w-4 rotate-45 rounded-tl-[3px] border-t border-l border-[#eedad3] bg-[#fffaf7] transition-[left] duration-300 ease-(--ease-out) motion-reduce:transition-none"
+          className="absolute -top-[9px] h-4 w-4 rotate-45 rounded-tl-[3px] border-t border-l border-line bg-[#fffaf7] transition-[left] duration-300 ease-(--ease-out) motion-reduce:transition-none"
           style={{ left: pointerLeft }}
         />
       )}
@@ -51,7 +51,7 @@ function JobNote({ job, pointerLeft }) {
         ) : (
           <p className="leading-[1.65]">{job.company}</p>
         )}
-        <dl className="flex flex-col gap-3 text-sm md:border-l md:border-[#eedad3] md:pl-8">
+        <dl className="flex flex-col gap-3 text-sm md:border-l md:border-line md:pl-8">
           <div>
             <dt className="text-lead-soft">Location</dt>
             <dd className="mt-0.5 font-medium">{job.location}</dd>
@@ -104,13 +104,13 @@ export default function ExperienceTimeline({ jobs }) {
                   className={`absolute top-0 left-0 z-[1] flex h-14 w-14 items-center justify-center rounded-full border-2 shadow-[0_0_0_6px_var(--ring,var(--color-paper))] transition-[transform,background-color,border-color,color] duration-200 ease-(--ease-out) group-active:scale-[0.97] motion-reduce:transition-none md:relative md:mb-5 ${
                     isSelected
                       ? "border-fern bg-fern text-white"
-                      : "border-[#e6cfc8] bg-paper text-lead-soft [@media(hover:hover)_and_(pointer:fine)]:group-hover:border-rose [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-rose-deep"
+                      : "border-line bg-paper text-lead-soft [@media(hover:hover)_and_(pointer:fine)]:group-hover:border-rose [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-rose-deep"
                   }`}
                 >
                   <Icon className="h-6 w-6" />
                 </span>
                 <h3
-                  className={`pt-1 leading-[1.3] font-semibold transition-colors duration-200 md:pt-0 ${
+                  className={`pt-1 leading-[1.3] font-medium transition-colors duration-200 md:pt-0 ${
                     isSelected ? "text-fern" : "text-lead [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-rose-deep"
                   }`}
                 >
