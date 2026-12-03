@@ -1,27 +1,26 @@
 "use client";
-import { AppBar, Toolbar, Box, Container, Menu, MenuItem, Button, IconButton, Typography } from "@mui/material";
-import MenuIcon from "@mui/icons-material/Menu";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { socialLinks } from "./socialLinks";
+import { CloseIcon, MenuIcon } from "./icons";
 
 const navLinks = [
   { id: "work", label: "Projects" },
   { id: "experience", label: "Experience" },
-  { id: "volunteering", label: "Volunteering" },
   { id: "skills", label: "How I work" },
+  { id: "volunteering", label: "Volunteering" },
 ];
 
-const navHeightPx = 64;
-
-export default function Navigation({ children }) {
+export default function Navigation() {
   const pathname = usePathname();
   const onHome = pathname === "/";
   const onContact = pathname === "/contact";
-  const [menuAnchorEl, setMenuAnchorEl] = useState(null);
   const [heroNameVisible, setHeroNameVisible] = useState(onHome);
   const [activeId, setActiveId] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const menuRef = useRef(null);
+  const toggleRef = useRef(null);
 
   // The bar's name stays hidden while the big hero name is on screen, then takes over
   useEffect(() => {
@@ -30,15 +29,11 @@ export default function Navigation({ children }) {
       setHeroNameVisible(false);
       return;
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      setHeroNameVisible(entry.isIntersecting);
-      if (entry.isIntersecting) setActiveId(null);
-    }, { rootMargin: `-${navHeightPx}px 0px 0px 0px` });
+    const observer = new IntersectionObserver(([entry]) => setHeroNameVisible(entry.isIntersecting), { rootMargin: "-76px 0px 0px 0px" });
     observer.observe(heroName);
     return () => observer.disconnect();
   }, [onHome]);
 
-  // Marks the section crossing the middle band of the screen as the current one
   useEffect(() => {
     if (!onHome) {
       setActiveId(null);
@@ -50,208 +45,120 @@ export default function Navigation({ children }) {
       { rootMargin: "-40% 0px -55% 0px" },
     );
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const hero = document.getElementById("hero");
+    const heroObserver = hero && new IntersectionObserver(([entry]) => entry.isIntersecting && setActiveId(null), { rootMargin: "-40% 0px -55% 0px" });
+    if (hero) heroObserver.observe(hero);
+    return () => {
+      observer.disconnect();
+      heroObserver?.disconnect();
+    };
   }, [onHome]);
 
-  const handleMenuOpen = (event) => setMenuAnchorEl(event.currentTarget);
-  const handleMenuClose = () => setMenuAnchorEl(null);
-  const showBarName = !heroNameVisible;
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const onPointer = (e) => {
+      if (!menuRef.current?.contains(e.target) && !toggleRef.current?.contains(e.target)) setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [menuOpen]);
+
+  useEffect(() => setMenuOpen(false), [pathname]);
+
+  const showName = !heroNameVisible;
+  const nameTone = onContact && !scrolled ? "text-moon" : "text-lead";
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
-      <Box
-        component="a"
-        href="#main"
-        sx={{
-          position: "fixed",
-          top: 12,
-          left: 12,
-          zIndex: 2000,
-          px: 2,
-          py: 1,
-          borderRadius: "6px",
-          bgcolor: "primary.main",
-          color: "primary.contrastText",
-          fontWeight: 600,
-          transform: "translateY(-200%)",
-          "&:focus-visible": { transform: "none", outline: "3px solid #a35d66", outlineOffset: 2 },
-        }}
-      >
-        Skip to content
-      </Box>
-      <AppBar
-        position="fixed"
-        elevation={0}
-        sx={{
-          backgroundColor: "rgba(248,242,240,0.9)",
-          backdropFilter: "blur(12px)",
-          borderBottom: 1,
-          borderColor: "divider",
-          color: "text.primary",
-        }}
-      >
-        <Container maxWidth="lg">
-          <Toolbar disableGutters sx={{ minHeight: { xs: navHeightPx } }}>
-            <Box
-              component={Link}
-              href="/"
-              aria-hidden={!showBarName}
-              tabIndex={showBarName ? 0 : -1}
-              sx={{
-                color: "text.primary",
-                textDecoration: "none",
-                fontFamily: "var(--font-display), sans-serif",
-                fontWeight: 800,
-                fontSize: { xs: "1.3rem", sm: "1.4rem" },
-                letterSpacing: "-0.03em",
-                opacity: showBarName ? 1 : 0,
-                transform: showBarName ? "none" : "translateY(10px)",
-                pointerEvents: showBarName ? "auto" : "none",
-                transition: "opacity 240ms var(--ease), transform 240ms var(--ease)",
-                "@media (prefers-reduced-motion: reduce)": { transform: "none", transition: "opacity 160ms linear" },
-                "&:focus-visible": { outline: "2px solid #a35d66", outlineOffset: 4, borderRadius: "4px" },
-              }}
-            >
-              Ellen{" "}
-              <Box component="span" sx={{ color: "secondary.main" }}>
-                Lewis
-              </Box>
-            </Box>
-            <Box sx={{ flexGrow: 1 }} />
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div className="wrap flex h-[76px] items-center justify-between gap-4">
+        <Link
+          href="/"
+          aria-hidden={!showName}
+          tabIndex={showName ? 0 : -1}
+          className={`display rounded-full text-[1.35rem] font-[520] transition-[opacity,transform,color,background-color] duration-300 ease-(--ease-out) motion-reduce:transform-none ${nameTone} ${
+            showName ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0"
+          } ${scrolled ? "bg-[rgba(252,240,235,0.72)] px-4 py-1.5 backdrop-blur-md" : ""}`}
+        >
+          Ellen Lewis
+        </Link>
 
-            <Box component="nav" aria-label="Sections" sx={{ display: { xs: "none", md: "flex" }, alignItems: "center", gap: 0.5 }}>
+        <nav aria-label="Sections" className="relative">
+          <div className="flex items-center gap-1 rounded-full bg-[rgba(252,240,235,0.78)] py-[5px] pr-[5px] pl-2 shadow-[inset_0_1px_0_rgba(255,255,255,.7),0_8px_24px_-16px_rgba(59,34,41,.45)] backdrop-blur-md md:pl-4">
+            <ul className="hidden items-center gap-1 md:flex">
               {navLinks.map((link) => {
                 const isActive = activeId === link.id;
-
                 return (
-                  <Button
-                    key={link.id}
-                    component={Link}
-                    href={`/#${link.id}`}
-                    disableRipple
-                    aria-current={isActive ? "location" : undefined}
-                    sx={{
-                      position: "relative",
-                      color: isActive ? "text.primary" : "text.secondary",
-                      fontWeight: 500,
-                      fontSize: "0.95rem",
-                      px: 1.5,
-                      minWidth: 0,
-                      "&:hover": { backgroundColor: "transparent", color: "text.primary" },
-                      "&::after": {
-                        content: '""',
-                        position: "absolute",
-                        left: 12,
-                        right: 12,
-                        bottom: 2,
-                        height: 2,
-                        borderRadius: 1,
-                        bgcolor: "secondary.main",
-                        transform: isActive ? "scaleX(1)" : "scaleX(0)",
-                        transformOrigin: "left",
-                        transition: "transform 220ms var(--ease)",
-                      },
-                    }}
-                  >
-                    {link.label}
-                  </Button>
+                  <li key={link.id}>
+                    <Link
+                      href={`/#${link.id}`}
+                      aria-current={isActive ? "location" : undefined}
+                      className={`relative block rounded-full px-3 py-2 font-medium transition-colors duration-200 ${isActive ? "text-lead" : "text-lead-soft hover:text-lead"}`}
+                    >
+                      {link.label}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-rose transition-transform duration-200 ${isActive ? "scale-100" : "scale-0"}`}
+                      />
+                    </Link>
+                  </li>
                 );
               })}
-              <Button
-                component={Link}
-                href="/contact"
-                variant={onContact ? "contained" : "outlined"}
-                color="primary"
-                aria-current={onContact ? "page" : undefined}
-                sx={{
-                  ml: 1.5,
-                  borderColor: "primary.main",
-                  "&:hover": { bgcolor: "primary.main", color: "primary.contrastText", borderColor: "primary.main" },
-                }}
-              >
-                Contact
-              </Button>
-            </Box>
-
-            <IconButton
-              onClick={handleMenuOpen}
-              sx={{ display: { xs: "flex", md: "none" }, color: "text.primary" }}
-              aria-label="Open menu"
+            </ul>
+            <Link href="/contact" aria-current={onContact ? "page" : undefined} className="btn ml-1 h-10 px-[18px] text-[0.95rem]">
+              Contact
+            </Link>
+            <button
+              ref={toggleRef}
+              type="button"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen((open) => !open)}
+              className="icon-link h-10 w-10 text-lead md:hidden"
             >
-              <MenuIcon />
-            </IconButton>
+              {menuOpen ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
+            </button>
+          </div>
 
-            <Menu
-              anchorEl={menuAnchorEl}
-              open={Boolean(menuAnchorEl)}
-              onClose={handleMenuClose}
-              anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
-              transformOrigin={{ vertical: "top", horizontal: "right" }}
-              disableScrollLock={true}
-              slotProps={{ paper: { sx: { minWidth: 200, mt: 1, borderRadius: "12px" } } }}
+          {menuOpen && (
+            <ul
+              id="mobile-menu"
+              ref={menuRef}
+              className="enter absolute top-[calc(100%+8px)] right-0 w-56 origin-top-right rounded-2xl bg-paper p-2 shadow-[0_18px_40px_-18px_rgba(59,34,41,.5)] md:hidden"
             >
               {navLinks.map((link) => (
-                <MenuItem
-                  key={link.id}
-                  onClick={handleMenuClose}
-                  component={Link}
-                  href={`/#${link.id}`}
-                  selected={activeId === link.id}
-                  sx={{ py: 1.25, "&.Mui-selected": { color: "secondary.main", fontWeight: 600 } }}
-                >
-                  {link.label}
-                </MenuItem>
+                <li key={link.id}>
+                  <Link
+                    href={`/#${link.id}`}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={activeId === link.id ? "location" : undefined}
+                    className={`block rounded-xl px-4 py-3 font-medium transition-colors hover:bg-wall-light ${activeId === link.id ? "text-rose-deep" : "text-lead"}`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
               ))}
-              <MenuItem
-                onClick={handleMenuClose}
-                component={Link}
-                href="/contact"
-                selected={onContact}
-                sx={{ py: 1.25, fontWeight: 600, "&.Mui-selected": { color: "secondary.main" } }}
-              >
-                Contact
-              </MenuItem>
-            </Menu>
-          </Toolbar>
-        </Container>
-      </AppBar>
-
-      <Box component="main" id="main" tabIndex={-1} sx={{ flexGrow: 1, pt: 8, outline: "none" }}>
-        {children}
-      </Box>
-
-      <Box component="footer" sx={{ borderTop: 1, borderColor: "divider", py: 4 }}>
-        <Container
-          maxWidth="lg"
-          sx={{
-            display: "flex",
-            flexDirection: { xs: "column", sm: "row" },
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 2,
-          }}
-        >
-          <Typography variant="body2" color="text.secondary">
-            © {new Date().getFullYear()} Ellen Lewis, Halifax, Nova Scotia
-          </Typography>
-          <Box sx={{ display: "flex", gap: 1 }}>
-            {socialLinks.map(({ href, label, Icon }) => (
-              <IconButton
-                key={label}
-                component="a"
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                size="small"
-                sx={{ color: "text.secondary", "&:hover": { color: "text.primary" } }}
-              >
-                <Icon fontSize="small" />
-              </IconButton>
-            ))}
-          </Box>
-        </Container>
-      </Box>
-    </Box>
+            </ul>
+          )}
+        </nav>
+      </div>
+    </header>
   );
 }

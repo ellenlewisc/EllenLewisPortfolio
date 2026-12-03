@@ -1,5 +1,4 @@
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import GitHubIcon from "@mui/icons-material/GitHub";
+import { GitHubIcon, LinkedInIcon } from "./icons";
 
 export const socialLinks = [
   { href: "https://www.linkedin.com/in/ellen-lewis/", label: "LinkedIn", Icon: LinkedInIcon },

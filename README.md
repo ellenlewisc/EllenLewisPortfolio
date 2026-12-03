@@ -13,8 +13,9 @@ My portfolio site. It shows recent client projects, my work history, volunteerin
 
 - **Next.js 15** (App Router), exported as a static site
 - **React 19**
-- **MUI 7** with Emotion, styled through the `sx` prop and a custom espresso and rose theme
-- **Self-hosted fonts:** Cabinet Grotesk and Switzer from Fontshare, and JetBrains Mono
+- **Tailwind CSS 4**, with the garden palette defined as theme tokens in `globals.css`
+- **GSAP** with ScrollTrigger for the hero intro, the growing vine and the stained-glass reveals, plus a canvas for the swaying planters and bead strands
+- **Self-hosted fonts:** Switzer from Fontshare, Fraunces and JetBrains Mono
 - **Netlify** for hosting and form handling
 - **pnpm** for packages
 
@@ -39,22 +40,30 @@ The output goes to `out/`.
 
 ```
 app/
-  page.js                  Home page: hero, projects, experience, volunteering, how I work
-  contact/page.js          Contact form
+  page.js                  Home page: hero, projects, experience, how I work, volunteering
+  contact/page.js          Contact form in the night garden
   layout.js                Fonts, metadata and the site shell
-  globals.css              Shared easing, entrance animations and the scroll-in reveal
+  globals.css              Tailwind theme tokens, buttons and the sway/twinkle animations
   icon.svg                 Favicon
   fonts/                   Font files and their licences
   components/
-    providers.js           MUI theme
-    navigation.js          Header with current-section highlighting, and footer
-    experienceTimeline.js  Clickable timeline with the code-editor details panel
-    reveal.js              Wipes project screenshots into view on scroll
+    hero.js                Hero with the intro animation
+    curtain.js             Canvas planters, vines and bead strands that react to the pointer
+    laptop.js              Laptop that types out garden.js
+    glassStage.js          Leaded stained-glass panels behind the projects and volunteering
+    gardenVine.js          How I work: a git-branch vine that grows as you scroll
+    nightGarden.js         String lights and paper lanterns
+    wallDecor.js           Leaf shadows, the wall plant and the trailing vine
+    navigation.js          Header with current-section highlighting
+    footer.js              Footer
+    experienceTimeline.js  Bead-strand timeline with a details note for the selected job
     techList.js            Technology list under each project
     socialLinks.js         LinkedIn and GitHub links
+    icons.js               Hand-drawn SVG icons
+    seeded.js              Seeded random numbers so decorations match between server and browser
     *Screen.js             Code-drawn project mockups
 public/
-  images/                  Profile photo and project screenshots
+  images/                  Project screenshots
   __forms.html             Hidden form so Netlify can detect the contact form
   _headers                 Netlify security and cache headers
 ```
@@ -71,4 +80,8 @@ Client projects were built at [ImmediaC](https://immediac.com), which owns that 
 
 ## Fonts
 
-Cabinet Grotesk and Switzer are used under the [Fontshare Free Font License](ellenlewisportfolio/app/fonts/Fontshare-FFL-LICENSE.txt). JetBrains Mono is used under the [SIL Open Font License 1.1](ellenlewisportfolio/app/fonts/JetBrainsMono-OFL.txt).
+Switzer is used under the [Fontshare Free Font License](ellenlewisportfolio/app/fonts/Fontshare-FFL-LICENSE.txt). Fraunces and JetBrains Mono are used under the SIL Open Font License 1.1 ([Fraunces](ellenlewisportfolio/app/fonts/Fraunces-OFL.txt), [JetBrains Mono](ellenlewisportfolio/app/fonts/JetBrainsMono-OFL.txt)).
+
+## Artwork
+
+All illustrations (planters, beads, lanterns, stained glass, the laptop and icons) are original SVG and canvas drawings made for this site. The LinkedIn and GitHub marks are used only to link to my own profiles.
