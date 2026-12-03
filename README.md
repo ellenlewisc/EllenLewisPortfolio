@@ -84,4 +84,4 @@ Switzer is used under the [Fontshare Free Font License](ellenlewisportfolio/app/
 
 ## Artwork
 
-All illustrations (planters, beads, lanterns, stained glass, the laptop and icons) are original SVG and canvas drawings made for this site. The LinkedIn and GitHub marks are used only to link to my own profiles.
+Illustrations are AI-assisted SVG and canvas drawings, built for this site, not taken from stock or other artists. LinkedIn and GitHub marks link only to my own profiles.
