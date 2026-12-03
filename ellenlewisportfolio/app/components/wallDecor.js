@@ -89,7 +89,7 @@ const plantLeaves = [[-62, 0.78, 150], [-34, 1.0, 120], [-8, 1.12, 90], [18, 1.0
 // Pink variegated plant peeking in at the corner of the hero
 export function WallPlant({ className = "" }) {
   return (
-    <svg viewBox="0 0 340 300" aria-hidden="true" className={`pointer-events-none ${className}`}>
+    <svg viewBox="0 0 340 300" aria-hidden="true" className={`pointer-events-none overflow-visible ${className}`}>
       <defs>
         {plantLeaves.map((_, i) => (
           <clipPath key={i} id={`plant-leaf-${i}`}>
