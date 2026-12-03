@@ -59,7 +59,7 @@ app/
     experienceTimeline.js  Bead-strand timeline with a details note for the selected job
     techList.js            Technology list under each project
     socialLinks.js         LinkedIn and GitHub links
-    icons.js               Hand-drawn SVG icons
+    icons.js               SVG icons
     seeded.js              Seeded random numbers so decorations match between server and browser
     *Screen.js             Code-drawn project mockups
 public/
