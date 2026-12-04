@@ -1,9 +1,9 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const c = { keyword: "#c2577a", name: "#3b2229", punct: "#6e4d52", fn: "#a8743a", string: "#3f7a50" };
-const pad = (key) => " ".repeat(2 + 6 - key.length);
-const field = (key, value) => [["  " + key + ":", c.name], [pad(key), c.punct], [`"${value}"`, c.string], [",", c.punct]];
+const pad = (key) => " ".repeat(2 + 6 - key.length);
+const field = (key, value) => [["  " + key + ":", c.name], [pad(key), c.punct], [`"${value}"`, c.string], [",", c.punct]];
 
 const lines = [
   [["const ", c.keyword], ["garden", c.name], [" = ", c.punct], ["await ", c.keyword], ["plant", c.fn], ["({", c.punct]],
@@ -17,10 +17,13 @@ const lines = [
 
 const X = 142, Y0 = 96, LH = 21;
 
-// Laptop on the desk whose screen types out the full stack as a plant
-export default function Laptop({ play, instant }) {
+// Laptop on the desk whose screen shows the full stack as a plant, then types the call that grows it
+export default function Laptop({ play, instant, onGrow }) {
   const textRefs = useRef([]);
   const caretRef = useRef(null);
+  const onGrowRef = useRef(onGrow);
+  const [bloomed, setBloomed] = useState(false);
+  onGrowRef.current = onGrow;
 
   useEffect(() => {
     const rows = textRefs.current.map((t, i) => ({ t, spans: [...t.children], len: lines[i].reduce((n, [s]) => n + s.length, 0) }));
@@ -34,29 +37,26 @@ export default function Laptop({ play, instant }) {
       caretRef.current.setAttribute("y", Y0 + row * LH - 11);
     };
 
+    const last = rows.length - 1;
+    rows.forEach((_, i) => show(i, Infinity));
     if (instant) {
-      rows.forEach((_, i) => show(i, Infinity));
+      setBloomed(true);
       return;
     }
-    rows.forEach((_, i) => show(i, 0));
-    show(0, 0);
+    show(last, 0);
     if (!play) return;
 
-    let row = 0, n = 0, timer = 0;
+    let n = 0, timer = 0;
     const tick = () => {
-      show(row, ++n);
-      if (n < rows[row].len) {
-        timer = setTimeout(tick, 34 + Math.random() * 40);
+      show(last, ++n);
+      if (n < rows[last].len) {
+        timer = setTimeout(tick, 45 + Math.random() * 35);
         return;
       }
-      if (++row >= rows.length) return;
-      n = 0;
-      timer = setTimeout(() => {
-        show(row, 0);
-        tick();
-      }, 260);
+      setBloomed(true);
+      onGrowRef.current?.();
     };
-    tick();
+    timer = setTimeout(tick, 200);
     return () => clearTimeout(timer);
   }, [play, instant]);
 
@@ -121,7 +121,7 @@ export default function Laptop({ play, instant }) {
               <text x="131" y={Y0 + i * LH} textAnchor="end" fill="#d8b9b1">
                 {i + 1}
               </text>
-              <text x={X} y={Y0 + i * LH} ref={(el) => (textRefs.current[i] = el)}>
+              <text x={X} y={Y0 + i * LH} xmlSpace="preserve" style={{ whiteSpace: "pre" }} ref={(el) => (textRefs.current[i] = el)}>
                 {parts.map(([text, fill], j) => (
                   <tspan key={j} fill={fill}>
                     {text}
@@ -139,12 +139,22 @@ export default function Laptop({ play, instant }) {
 
       <g data-prop>
         <g className="sway-up" style={{ "--d": "5s" }}>
-          <path d="M488 250 C 486 220, 470 196, 474 160" fill="none" stroke="#3f7a50" strokeWidth="3" strokeLinecap="round" />
-          <path d="M482 214 C 498 206, 508 190, 506 176 C 492 180, 482 196, 482 214Z" fill="#8dbb86" stroke="#3b2229" strokeWidth="1.8" />
-          <g transform="translate(474 160)" stroke="#3b2229" strokeWidth="1.8">
-            <path d="M0 0 C -14 -10, -22 -34, -10 -48 C -2 -34, 4 -16, 0 0Z" fill="#f2a3b8" transform="rotate(-24)" />
-            <path d="M0 0 C -14 -10, -22 -34, -10 -48 C -2 -34, 4 -16, 0 0Z" fill="#f7c3cf" transform="rotate(38) scale(-1 1)" />
-            <path d="M0 0 C 12 -14, 12 -40, 0 -54 C -12 -40, -12 -14, 0 0Z" fill="#ec8aa4" />
+          <g
+            className="transition-transform duration-700 ease-(--ease-out) motion-reduce:transition-none"
+            style={{ transformBox: "view-box", transformOrigin: "488px 250px", transform: bloomed ? "none" : "scale(0.86)" }}
+          >
+            <path d="M488 250 C 486 220, 470 196, 474 160" fill="none" stroke="#3f7a50" strokeWidth="3" strokeLinecap="round" />
+            <path d="M482 214 C 498 206, 508 190, 506 176 C 492 180, 482 196, 482 214Z" fill="#8dbb86" stroke="#3b2229" strokeWidth="1.8" />
+            <g
+              stroke="#3b2229"
+              strokeWidth="1.8"
+              className="transition-transform delay-100 duration-700 ease-(--ease-out) motion-reduce:transition-none"
+              style={{ transformBox: "view-box", transformOrigin: "0 0", transform: `translate(474px, 160px) scale(${bloomed ? 1 : 0.78})` }}
+            >
+              <path d="M0 0 C -14 -10, -22 -34, -10 -48 C -2 -34, 4 -16, 0 0Z" fill="#f2a3b8" transform="rotate(-24)" />
+              <path d="M0 0 C -14 -10, -22 -34, -10 -48 C -2 -34, 4 -16, 0 0Z" fill="#f7c3cf" transform="rotate(38) scale(-1 1)" />
+              <path d="M0 0 C 12 -14, 12 -40, 0 -54 C -12 -40, -12 -14, 0 0Z" fill="#ec8aa4" />
+            </g>
           </g>
         </g>
         <path d="M480 294 C 472 280, 474 266, 482 258 V244 H496 V258 C 504 266, 506 280, 498 294 Z" fill="rgba(255,255,255,.55)" stroke="#c9a49b" strokeWidth="2" />

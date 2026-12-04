@@ -27,6 +27,8 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+@custom-variant short (@media (min-width: 768px) and (max-height: 820px));
+
 @utility display {
   font-family: var(--font-display);
   font-variation-settings: "SOFT" 100, "WONK" 0;

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -13,13 +13,18 @@ gsap.registerPlugin(useGSAP);
 export default function Hero() {
   const heroRef = useRef(null);
   const canvasRef = useRef(null);
+  const curtainRef = useRef(null);
   const [typing, setTyping] = useState({ play: false, instant: false });
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) setTyping({ play: false, instant: true });
-    return startCurtain(heroRef.current, canvasRef.current, reduce);
+    const curtain = startCurtain(heroRef.current, canvasRef.current, reduce);
+    curtainRef.current = curtain;
+    return curtain.destroy;
   }, []);
+
+  const grow = useCallback(() => curtainRef.current?.grow(), []);
 
   useGSAP(
     () => {
@@ -55,13 +60,16 @@ export default function Hero() {
       <LeafShadow />
 
       <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] h-full w-full" />
-      <div data-wall-plant className="absolute right-[-40px] bottom-[-24px] z-[1] w-[140px] min-[901px]:right-[-110px] min-[901px]:z-[3] min-[901px]:w-[clamp(200px,22vw,320px)]">
+      <div data-wall-plant className="absolute right-[-40px] bottom-[-24px] z-[1] w-[140px] min-[901px]:right-[-110px] min-[901px]:z-[3] min-[901px]:w-[clamp(200px,22vw,320px)] min-[901px]:short:w-[clamp(160px,16vw,240px)]">
         <WallPlant className="h-auto w-full" />
       </div>
 
       <div className="wrap relative z-[2] grid items-start gap-6 pt-[104px] min-[901px]:min-h-[min(100svh,1000px)] min-[901px]:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] min-[901px]:items-end min-[901px]:gap-12 min-[901px]:pt-[110px]">
-        <div className="min-[901px]:pb-[14vh]">
-          <h1 id="hero-name" className="display text-[clamp(4.6rem,11.5vw,10.5rem)] leading-[0.86] font-[460] tracking-[-0.025em]">
+        <div className="min-[901px]:pb-[14vh] min-[901px]:short:pb-[8vh]">
+          <h1
+            id="hero-name"
+            className="display text-[clamp(4.6rem,11.5vw,10.5rem)] leading-[0.86] font-[460] tracking-[-0.025em] min-[901px]:short:text-[clamp(4.6rem,min(11.5vw,20svh),10.5rem)]"
+          >
             <span className="block overflow-hidden pb-[0.06em]">
               <span data-name-line className="block">
                 Ellen
@@ -92,8 +100,8 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative mt-10 w-full max-w-[460px] justify-self-center self-end min-[901px]:mt-0 min-[901px]:w-[112%] min-[901px]:max-w-[680px]">
-          <Laptop play={typing.play} instant={typing.instant} />
+        <div className="relative mt-10 w-full max-w-[460px] justify-self-center self-end min-[901px]:mt-0 min-[901px]:w-[112%] min-[901px]:max-w-[680px] min-[901px]:short:max-w-[80svh]">
+          <Laptop play={typing.play} instant={typing.instant} onGrow={grow} />
           <div
             data-fade
             className="relative -mt-0.5 -ml-[4%] w-[108%] rounded-t-md px-6 pt-4 pb-5 text-center"

@@ -46,10 +46,10 @@ export default function Contact() {
 
   return (
     <section
-      className="relative min-h-screen overflow-hidden pt-[352px] pb-[clamp(72px,10vw,120px)] text-moon"
+      className="relative min-h-screen overflow-hidden pt-[352px] pb-[clamp(72px,10vw,120px)] text-moon short:pt-[192px] short:pb-12"
       style={{ background: "radial-gradient(80% 90% at 70% 0%, #1f3a2b 0%, #13221a 65%)" }}
     >
-      <NightGarden id="contact" />
+      <NightGarden id="contact" className="short:top-8 short:origin-top short:scale-[0.56]" />
 
       <div className="wrap relative grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
         <div>
@@ -85,7 +85,7 @@ export default function Contact() {
           <form
             name="contact"
             onSubmit={handleSubmit}
-            className="relative flex flex-col gap-5 rounded-[22px] bg-paper p-6 text-lead shadow-[0_0_0_1px_rgba(255,255,255,.08),0_40px_80px_-30px_rgba(0,0,0,.6)] md:rounded-[28px] md:p-10"
+            className="relative flex flex-col gap-5 rounded-[22px] bg-paper p-6 text-lead shadow-[0_0_0_1px_rgba(255,255,255,.08),0_40px_80px_-30px_rgba(0,0,0,.6)] md:rounded-[28px] md:p-10 short:gap-4 short:p-8"
           >
             <input type="hidden" name="form-name" value="contact" />
             <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
@@ -139,7 +139,7 @@ export default function Contact() {
                 disabled={isSubmitting}
                 maxLength={2000}
                 rows={6}
-                className={`${fieldClass} resize-y`}
+                className={`${fieldClass} resize-y short:h-28`}
               />
             </label>
 

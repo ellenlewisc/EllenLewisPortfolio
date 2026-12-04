@@ -17,6 +17,8 @@ export function startCurtain(hero, canvas, reduceMotion) {
   const sprites = new Map();
   const mouse = { x: -999, y: -999, vx: 0, vy: 0, on: false };
   let W = 0, H = 0, dpr = 1, strands = [], planters = [], sparks = [], running = false, raf = 0;
+  let grown = reduceMotion, growStart = 0;
+  const leafEvery = 55, leafPop = 320;
 
   function sprite(kind, pal, size) {
     const key = kind + pal + size;
@@ -132,19 +134,21 @@ export function startCurtain(hero, canvas, reduceMotion) {
     strands = [];
     planters = [];
     const mobile = W < 900;
+    const fit = mobile ? 1 : Math.min(1, Math.max(0.6, Math.min(H, window.innerHeight) / 900));
     const plan = mobile
       ? [{ fx: 0.86, y: 116, pw: 54, n: 4, min: 70, max: 190 }]
       : [
-          { fx: 0.53, y: 190, pw: 84, n: 4, min: 120, max: 460 },
-          { fx: 0.735, y: 100, pw: 64, n: 3, min: 70, max: 220 },
-          { fx: 0.95, y: 230, pw: 92, n: 5, min: 140, max: 560 },
+          { fx: 0.53, y: 190, pw: 84, n: 4, min: 120, max: 340 },
+          { fx: 0.735, y: 100, pw: 64, n: 3, min: 70, max: 195 },
+          { fx: 0.95, y: 230, pw: 92, n: 4, min: 140, max: 410 },
         ];
     plan.forEach((pl) => {
       const p = { x: W * pl.fx, y: pl.y, pw: pl.pw, phase: Math.random() * 6.28, sx: 0 };
       planters.push(p);
       for (let k = 0; k < pl.n; k++) {
-        const dx = (-pl.pw / 2 - 4 + ((pl.pw + 8) * k) / (pl.n - 1)) * 1.15;
-        const len = Math.min(pl.min + Math.random() * (pl.max - pl.min), H - pl.y - 30);
+        const dx = (k / (pl.n - 1) - 0.5) * pl.pw * 0.8;
+        const shape = (pl.n === 3 ? [0.85, 0.5, 1] : [0.9, 0.5, 0.7, 1])[k] - Math.random() * 0.08;
+        const len = Math.min((pl.min + shape * (pl.max - pl.min)) * fit, H - pl.y - 30);
         const seg = mobile ? 14 : 19;
         const n = Math.max(3, Math.floor(len / seg));
         const squash = 0.2 + Math.random() * 0.25;
@@ -155,7 +159,8 @@ export function startCurtain(hero, canvas, reduceMotion) {
           const size = (mobile ? 0.75 : 1) * Math.max(4, 7 - i * 0.1 + Math.random() * 1.4);
           pts.push({ x: p.x + dx, y, px: p.x + dx, py: y, kind: "leaf", pal: roll < 0.22 ? "leafPink" : roll < 0.55 ? "leafDeep" : "leaf", size, side: i % 2 ? 1 : -1 });
         }
-        strands.push({ pts, seg, phase: Math.random() * 6.28, vine: true, planter: p, dx });
+        const start = Math.min(pts.length, Math.max(3, Math.round(pts.length * (0.25 + Math.random() * 0.2))));
+        strands.push({ pts, seg, phase: Math.random() * 6.28, vine: true, planter: p, dx, start, shown: grown ? pts.length : start });
       }
     });
     const beadXs = mobile ? [W * 0.05] : [0.6, 0.635, 0.67, 0.8, 0.835, 0.875].map((f) => W * f);
@@ -184,9 +189,18 @@ export function startCurtain(hero, canvas, reduceMotion) {
       const pts = s.pts;
       if (s.vine) {
         pts[0].x = s.planter.x + s.dx + s.planter.sx;
-        pts[0].y = s.planter.y + 4;
+        pts[0].y = s.planter.y + 2;
+        const target = grown && growStart ? Math.min(pts.length, s.start + Math.floor((t - growStart) / leafEvery)) : s.shown;
+        while (s.shown < target) {
+          const p = pts[s.shown], prev = pts[s.shown - 1];
+          p.x = p.px = prev.x;
+          p.y = p.py = prev.y + s.seg * 0.9;
+          p.born = t;
+          s.shown++;
+        }
       }
-      for (let i = 1; i < pts.length; i++) {
+      const len = s.shown ?? pts.length;
+      for (let i = 1; i < len; i++) {
         const p = pts[i];
         const vx = (p.x - p.px) * damp, vy = (p.y - p.py) * damp;
         p.px = p.x;
@@ -204,7 +218,7 @@ export function startCurtain(hero, canvas, reduceMotion) {
         if (Math.abs(vx) + Math.abs(vy) > 2.2 && Math.random() < 0.03 && p.kind !== "round" && p.kind !== "leaf") sparks.push({ x: p.x, y: p.y + p.size, life: 1 });
       }
       for (let k = 0; k < 4; k++) {
-        for (let i = 0; i < pts.length - 1; i++) {
+        for (let i = 0; i < len - 1; i++) {
           const a = pts[i], b = pts[i + 1];
           const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
           if (d <= s.seg) continue;
@@ -275,7 +289,7 @@ export function startCurtain(hero, canvas, reduceMotion) {
     ctx.fill();
   }
 
-  function draw() {
+  function draw(t) {
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = "#c59a62";
     ctx.fillRect(0, 0, W, 5);
@@ -308,7 +322,7 @@ export function startCurtain(hero, canvas, reduceMotion) {
     for (const p of planters) drawPlanter(p);
     for (const s of strands) {
       if (!s.vine) continue;
-      const pts = s.pts;
+      const pts = s.pts.slice(0, s.shown);
       ctx.strokeStyle = "#3f6e45";
       ctx.lineWidth = 1.4;
       ctx.beginPath();
@@ -318,9 +332,11 @@ export function startCurtain(hero, canvas, reduceMotion) {
         const p = pts[i], prev = pts[i - 1];
         const sp = sprite("leaf", p.pal, Math.round(p.size * 2) / 2);
         const ang = Math.atan2(p.x - prev.x, p.y - prev.y);
+        const pop = p.born == null || t == null ? 1 : 0.3 + 0.7 * (1 - (1 - Math.min(1, (t - p.born) / leafPop)) ** 3);
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(-ang + p.side * 0.8);
+        ctx.scale(pop, pop);
         ctx.drawImage(sp.c, -sp.ox, -sp.oy, sp.w, sp.h);
         ctx.restore();
       }
@@ -355,7 +371,7 @@ export function startCurtain(hero, canvas, reduceMotion) {
 
   function loop(t) {
     step(t);
-    draw();
+    draw(t);
     if (running) raf = requestAnimationFrame(loop);
   }
 
@@ -405,7 +421,13 @@ export function startCurtain(hero, canvas, reduceMotion) {
   hero.addEventListener("pointermove", onMove);
   hero.addEventListener("pointerleave", onLeave);
 
-  return () => {
+  const grow = () => {
+    if (grown) return;
+    grown = true;
+    growStart = performance.now();
+  };
+
+  const destroy = () => {
     stop();
     visibility.disconnect();
     clearTimeout(resizeTimer);
@@ -413,4 +435,6 @@ export function startCurtain(hero, canvas, reduceMotion) {
     hero.removeEventListener("pointermove", onMove);
     hero.removeEventListener("pointerleave", onLeave);
   };
+
+  return { grow, destroy };
 }
